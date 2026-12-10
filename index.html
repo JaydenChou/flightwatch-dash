@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="机票监控">
+<title>机票监控 · 直飞比价</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#131c2e; --card2:#1a2540; --line:#243150;
+    --txt:#e8eefc; --sub:#93a0bd; --muted:#5f6b88;
+    --ok:#2ecc71; --warn:#f1c40f; --bad:#ff5a5a; --accent:#4f8cff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    font-size:15px;line-height:1.45;}
+  .wrap{max-width:720px;margin:0 auto;padding:14px 14px 90px;}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.5px}
+  header .sub{font-size:12px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;
+    padding:9px 16px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--sub)}
+  .note{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:9px 12px;margin-bottom:14px}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--sub);margin-right:6px}
+  .pill.ok{background:rgba(46,204,113,.15);color:var(--ok)}
+  .pill.bad{background:rgba(255,90,90,.15);color:var(--bad)}
+  h2{font-size:14px;color:var(--sub);margin:18px 0 8px;font-weight:600;letter-spacing:1px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .date{font-size:16px;font-weight:700}
+  .best{text-align:right}
+  .best .price{font-size:26px;font-weight:800}
+  .best .price small{font-size:13px;font-weight:600;color:var(--sub)}
+  .best .pf{font-size:11px;color:var(--muted)}
+  .plats{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .plat{flex:1;min-width:90px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+  .plat .name{font-size:11px;color:var(--muted);margin-bottom:3px}
+  .plat .val{font-size:15px;font-weight:700}
+  .plat.err .val{color:var(--muted);font-size:12px;font-weight:500}
+  .plat .cnt{font-size:10px;color:var(--muted);margin-top:2px}
+  .flights{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px;display:none}
+  .flights.open{display:block}
+  .flt{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+  .flt:last-child{border-bottom:0}
+  .flt .no{font-weight:600}
+  .flt .t{color:var(--sub)}
+  .flt .p{font-weight:700;color:var(--accent)}
+  .toggle{font-size:12px;color:var(--accent);margin-top:8px;cursor:pointer;user-select:none}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+  th{background:var(--card2);color:var(--sub);font-weight:600;font-size:12px}
+  tr:last-child td{border-bottom:0}
+  td.total{font-weight:800;font-size:15px}
+  .deal{color:var(--ok);font-weight:700}
+  .load{text-align:center;padding:40px;color:var(--sub)}
+  .spinner{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-right:8px;vertical-align:middle}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .banner{position:fixed;left:0;right:0;bottom:0;background:var(--card2);border-top:1px solid var(--line);
+    padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .banner .t{font-size:12px;color:var(--sub)}
+  .banner .t b{color:var(--txt)}
+  @media (min-width:560px){ body{font-size:16px} .wrap{padding:20px 20px 100px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>机票监控 · 只看直飞</h1>
+      <div class="sub" id="trip">加载中…</div>
+    </div>
+    <button class="btn" id="refresh">↻ 刷新</button>
+  </header>
+  <div class="note" id="note"></div>
+
+  <div id="outSec"><h2>去程 · 天津 → 海口</h2><div id="out"></div></div>
+  <div id="retSec"><h2>返程 · 海口 → 天津</h2><div id="ret"></div></div>
+
+  <h2>往返组合（直飞最低价相加）</h2>
+  <div id="combos"><div class="load"><span class="spinner"></span>加载中…</div></div>
+
+  <div style="height:20px"></div>
+</div>
+
+<div class="banner">
+  <div class="t">阈值：往返 <b>¥<span id="thCombo"></span></b> · 去程 <b>¥<span id="thOut"></span></b> · 返程 <b>¥<span id="thRet"></span></b><br><span id="updated" style="color:var(--muted)">—</span></div>
+  <button class="btn ghost" id="refresh2">↻</button>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const PLAT = {tongcheng:'同程', qunar:'去哪儿', ctrip:'携程'};
+
+function fmtTime(iso){
+  if(!iso) return '—';
+  const d = new Date(iso);
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function money(n){ return n==null ? '—' : '¥'+Math.round(n); }
+function dealClass(price, goal){ return price!=null && price < goal ? 'deal' : ''; }
+
+function renderDay(day, data, thresholds, dir){
+  const goal = dir==='out' ? thresholds.outbound : thresholds.return;
+  const best = data.best, bestPf = data.best_platform;
+  let platHtml = '';
+  ['tongcheng','qunar','ctrip'].forEach(pid=>{
+    const pf = data.platforms[pid] || {};
+    const cls = pf.error ? 'plat err' : 'plat';
+    let val, cnt='';
+    if(pf.error){ val = pf.error.replace(/TimeoutError.*exceeded\.?/i,'超时').slice(0,14); }
+    else if(pf.direct_min!=null){ val = money(pf.direct_min); cnt = `直飞${pf.direct_count}/${pf.all_count}班`; }
+    else { val='无直飞'; cnt = `共${pf.all_count||0}班`; }
+    platHtml += `<div class="${cls}"><div class="name">${PLAT[pid]||pid}</div><div class="val">${val}</div><div class="cnt">${cnt}</div></div>`;
+  });
+  const flights = [];
+  (data.platforms.qunar?.direct_flights||[]).concat(data.platforms.tongcheng?.direct_flights||[]).concat(data.platforms.ctrip?.direct_flights||[]).forEach(f=>{
+    const key = f.flight_no+'|'+f.dep+'|'+f.arr+'|'+Math.round(f.price);
+    if(!flights.find(x=>x._k===key)) flights.push(Object.assign({_k:key},f));
+  });
+  flights.sort((a,b)=>a.price-b.price);
+  let fltHtml = '';
+  flights.slice(0,12).forEach(f=>{
+    fltHtml += `<div class="flt"><span class="no">${f.flight_no||'?'}</span><span class="t">${f.dep||''}–${f.arr||''}</span><span class="p">${money(f.price)}</span></div>`;
+  });
+  const dc = dealClass(best, goal);
+  return `<div class="card">
+    <div class="row">
+      <div class="date">${dayLabel(day)}</div>
+      <div class="best"><div class="price ${dc}">${money(best)}<small> 最低直飞</small></div><div class="pf">${bestPf?PLAT[bestPf]:'—'}${dc?' ✓ 达标':''}</div></div>
+    </div>
+    <div class="plats">${platHtml}</div>
+    ${fltHtml?`<div class="flights" id="fl_${day}">${fltHtml}</div><div class="toggle" onclick="document.getElementById('fl_${day}').classList.toggle('open');this.textContent=this.textContent.includes('展开')?'收起直飞航班 ▲':'展开直飞航班 ▼'">展开直飞航班 ▼</div>`:''}
+  </div>`;
+}
+function dayLabel(iso){
+  const d = new Date(iso+'T00:00:00');
+  const w = ['日','一','二','三','四','五','六'];
+  return `${d.getMonth()+1}月${d.getDate()}日 周${w[d.getDay()]}`;
+}
+function renderCombos(combos, threshold){
+  if(!combos || !combos.length) return '<div class="card" style="text-align:center;color:var(--muted)">暂无组合数据</div>';
+  let h = '<table><thead><tr><th>去</th><th>返</th><th>去价</th><th>返价</th><th>合计</th><th>状态</th></tr></thead><tbody>';
+  combos.forEach(c=>{
+    const ok = c.total < threshold;
+    const status = ok ? '达标 ✓' : '高于目标 ¥'+c.gap;
+    h += `<tr><td>${dayLabel(c.outbound)}</td><td>${dayLabel(c.return)}</td><td>${money(c.outbound_price)}</td><td>${money(c.return_price)}</td><td class="total ${ok?'deal':''}">${money(c.total)}</td><td class="${ok?'deal':''}">${status}</td></tr>`;
+  });
+  h += '</tbody></table>';
+  return h;
+}
+async function load(){
+  $('#out').innerHTML = $('#ret').innerHTML = '<div class="load"><span class="spinner"></span>加载中…</div>';
+  try{
+    const r = await fetch('latest.json?t='+Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d = await r.json();
+    $('#trip').textContent = d.trip || '机票监控';
+    const note = [d.note||'', `数据每20分钟自动更新 · 命中条件微信推送`].filter(Boolean).join(' ｜ ');
+    $('#note').innerHTML = note;
+    const th = d.thresholds || {};
+    $('#thCombo').textContent = th.combo; $('#thOut').textContent = th.outbound; $('#thRet').textContent = th.return;
+    $('#updated').textContent = '更新于 '+fmtTime(d.updated_at);
+    let oh='', rh='';
+    const out = d.prices?.outbound||{}, ret = d.prices?.return||{};
+    (d.routes?.outbound?.dates||Object.keys(out)).forEach(day=>{ oh += renderDay(day, out[day]||{}, th, 'out'); });
+    (d.routes?.return?.dates||Object.keys(ret)).forEach(day=>{ rh += renderDay(day, ret[day]||{}, th, 'ret'); });
+    $('#out').innerHTML = oh || '<div class="card" style="color:var(--muted)">无数据</div>';
+    $('#ret').innerHTML = rh || '<div class="card" style="color:var(--muted)">无数据</div>';
+    $('#combos').innerHTML = renderCombos(d.combos, th.combo);
+  }catch(e){
+    $('#out').innerHTML = `<div class="card" style="color:var(--bad)">加载失败：${e.message}<br><span style="color:var(--muted);font-size:12px">请检查网络，或稍后点刷新</span></div>`;
+    $('#ret').innerHTML=''; $('#combos').innerHTML='';
+  }
+}
+$('#refresh').onclick = load;
+$('#refresh2').onclick = load;
+load();
+</script>
+</body>
+</html>
