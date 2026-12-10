@@ -19,14 +19,17 @@
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
     font-size:15px;line-height:1.45;}
   .wrap{max-width:720px;margin:0 auto;padding:14px 14px 90px;}
-  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap}
   header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.5px}
   header .sub{font-size:12px;color:var(--muted)}
+  header .actions{display:flex;gap:8px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;
     padding:9px 16px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  .btn.ok{background:var(--ok)}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--sub)}
-  .note{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);
-    border-radius:10px;padding:9px 12px;margin-bottom:14px}
+  .btn:disabled{opacity:.55;cursor:default}
+  .note{font-size:12px;color:var(--sub);background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:9px 12px;margin-bottom:14px;line-height:1.6}
   .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--sub);margin-right:6px}
   .pill.ok{background:rgba(46,204,113,.15);color:var(--ok)}
   .pill.bad{background:rgba(255,90,90,.15);color:var(--bad)}
@@ -65,6 +68,23 @@
     padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .banner .t{font-size:12px;color:var(--sub)}
   .banner .t b{color:var(--txt)}
+  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--card2);
+    border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;color:var(--txt);
+    box-shadow:0 6px 24px rgba(0,0,0,.4);z-index:50;display:none;max-width:92%;text-align:center}
+  .toast.show{display:block}
+  .toast.ok{border-color:var(--ok)}
+  .toast.bad{border-color:var(--bad)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+  .modal[hidden]{display:none}
+  .modal-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
+  .modal-box h3{margin:0 0 8px;font-size:17px}
+  .modal-box ol{margin:8px 0;padding-left:20px;color:var(--sub);font-size:13px;line-height:1.7}
+  .modal-box a{color:var(--accent)}
+  .modal-box input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--bg);color:var(--txt);font-size:14px;margin:10px 0;box-sizing:border-box}
+  .modal-box .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .tip{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .linkrow{font-size:12px;margin-top:10px}
   @media (min-width:560px){ body{font-size:16px} .wrap{padding:20px 20px 100px} }
 </style>
 </head>
@@ -75,7 +95,10 @@
       <h1>机票监控 · 只看直飞</h1>
       <div class="sub" id="trip">加载中…</div>
     </div>
-    <button class="btn" id="refresh">↻ 刷新</button>
+    <div class="actions">
+      <button class="btn ok" id="grab">⚡ 立即抓取</button>
+      <button class="btn" id="refresh">↻ 刷新</button>
+    </div>
   </header>
   <div class="note" id="note"></div>
 
@@ -88,6 +111,30 @@
   <div style="height:20px"></div>
 </div>
 
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="tokenModal" hidden>
+  <div class="modal-box">
+    <h3>⚡ 一键抓取 · 首次授权</h3>
+    <div style="font-size:13px;color:var(--sub)">点「立即抓取」会让云端立刻重抓一次所有平台票价。需要一个 GitHub 授权令牌（只存你这台手机里，不会上传，公开页面里没有）。</div>
+    <ol>
+      <li>打开 <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">GitHub 令牌页</a>，点「Generate new token」</li>
+      <li>Expiration 随便选（建议 90 天）；Repository access 选「Only select repositories」→ 勾选 <b>JaydenChou/flightwatch</b></li>
+      <li>Permissions → Repository permissions → 找到 <b>Actions</b>，Access 设为 <b>Read and write</b></li>
+      <li>拉到底点「Generate token」，复制 <code>github_pat_...</code> 那串</li>
+      <li>粘贴到下面输入框，点保存</li>
+    </ol>
+    <input id="tokenInput" type="text" placeholder="粘贴令牌 github_pat_... 或 gho_..." autocomplete="off" spellcheck="false">
+    <div class="row2">
+      <button class="btn ok" id="saveToken">保存并抓取</button>
+      <button class="btn ghost" id="cancelToken">取消</button>
+    </div>
+    <div class="linkrow">不想配置？<a href="https://github.com/JaydenChou/flightwatch/actions/workflows/monitor.yml" target="_blank" rel="noopener">去 GitHub 手动点 Run workflow</a></div>
+    <div class="linkrow"><a href="javascript:void(0)" id="clearToken">清除已保存的授权</a></div>
+    <p class="tip">令牌仅保存在本机浏览器 localStorage，不会上传到任何服务器；随时可到 GitHub 令牌页删除作废。</p>
+  </div>
+</div>
+
 <div class="banner">
   <div class="t">阈值：往返 <b>¥<span id="thCombo"></span></b> · 去程 <b>¥<span id="thOut"></span></b> · 返程 <b>¥<span id="thRet"></span></b><br><span id="updated" style="color:var(--muted)">—</span></div>
   <button class="btn ghost" id="refresh2">↻</button>
@@ -96,6 +143,18 @@
 <script>
 const $ = s => document.querySelector(s);
 const PLAT = {tongcheng:'同程', qunar:'去哪儿', ctrip:'携程'};
+const DISPATCH_API = 'https://api.github.com/repos/JaydenChou/flightwatch/actions/workflows/monitor.yml/dispatches';
+const TOKEN_KEY = 'fw_gh_token';
+
+function getToken(){ try{ return localStorage.getItem(TOKEN_KEY)||''; }catch(e){ return ''; } }
+function setToken(t){ try{ localStorage.setItem(TOKEN_KEY,t); }catch(e){} }
+function clearToken(){ try{ localStorage.removeItem(TOKEN_KEY); }catch(e){} }
+
+function toast(msg, kind, ms){
+  const el=$('#toast'); el.textContent=msg; el.className='toast show'+(kind?' '+kind:'');
+  if(ms){ clearTimeout(el._t); el._t=setTimeout(()=>{el.className='toast';}, ms); }
+}
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
 function fmtTime(iso){
   if(!iso) return '—';
@@ -155,14 +214,16 @@ function renderCombos(combos, threshold){
   h += '</tbody></table>';
   return h;
 }
+let CURRENT_UPDATED = '';
 async function load(){
   $('#out').innerHTML = $('#ret').innerHTML = '<div class="load"><span class="spinner"></span>加载中…</div>';
   try{
     const r = await fetch('latest.json?t='+Date.now(), {cache:'no-store'});
     if(!r.ok) throw new Error('HTTP '+r.status);
     const d = await r.json();
+    CURRENT_UPDATED = d.updated_at || '';
     $('#trip').textContent = d.trip || '机票监控';
-    const note = [d.note||'', `数据每20分钟自动更新 · 命中条件微信推送`].filter(Boolean).join(' ｜ ');
+    const note = [d.note||'', '数据每30分钟自动更新 · 命中条件微信推送 · 点「⚡立即抓取」可马上重抓'].filter(Boolean).join(' ｜ ');
     $('#note').innerHTML = note;
     const th = d.thresholds || {};
     $('#thCombo').textContent = th.combo; $('#thOut').textContent = th.outbound; $('#thRet').textContent = th.return;
@@ -179,8 +240,79 @@ async function load(){
     $('#ret').innerHTML=''; $('#combos').innerHTML='';
   }
 }
+
+async function waitForNewData(before){
+  toast('已触发，云端抓取中…约 4 分钟，完成后自动刷新');
+  const start = Date.now();
+  while(Date.now()-start < 7*60*1000){
+    await sleep(10000);
+    try{
+      const r = await fetch('latest.json?t='+Date.now(), {cache:'no-store'});
+      if(r.ok){
+        const d = await r.json();
+        if(d.updated_at && d.updated_at !== before){
+          toast('数据已更新 ✓', 'ok', 3000);
+          load();
+          return;
+        }
+      }
+    }catch(e){}
+    const sec = Math.round((Date.now()-start)/1000);
+    toast('抓取中…已等 '+sec+'s，完成后自动刷新');
+  }
+  toast('抓取超时，请稍后点「↻刷新」查看', 'bad', 4000);
+}
+
+async function triggerGrab(){
+  const token = getToken();
+  if(!token){ $('#tokenModal').hidden=false; return; }
+  const btn = $('#grab');
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = '触发中…';
+  const before = CURRENT_UPDATED;
+  try{
+    const r = await fetch(DISPATCH_API, {
+      method:'POST',
+      headers:{
+        'Accept':'application/vnd.github+json',
+        'Authorization':'Bearer '+token,
+        'X-GitHub-Api-Version':'2022-11-28',
+        'Content-Type':'application/json'
+      },
+      body: JSON.stringify({ref:'main'})
+    });
+    if(r.status === 204){
+      btn.textContent = '已触发 ✓';
+      waitForNewData(before);
+    } else if(r.status === 401 || r.status === 403){
+      toast('令牌无效或权限不足（需要 Actions 读写），请重新配置', 'bad', 4000);
+      $('#tokenModal').hidden=false;
+    } else {
+      let t=''; try{ t = await r.text(); }catch(e){}
+      toast('触发失败 '+r.status+(t?': '+t.slice(0,80):''), 'bad', 4000);
+    }
+  }catch(e){
+    toast('请求失败：'+e.message, 'bad', 4000);
+  }finally{
+    btn.disabled=false;
+    setTimeout(()=>{ btn.textContent = old; }, 1500);
+  }
+}
+
 $('#refresh').onclick = load;
 $('#refresh2').onclick = load;
+$('#grab').onclick = triggerGrab;
+$('#saveToken').onclick = ()=>{
+  const t = ($('#tokenInput').value||'').trim();
+  if(!t){ toast('请先粘贴令牌', 'bad', 2000); return; }
+  setToken(t);
+  $('#tokenModal').hidden=true;
+  triggerGrab();
+};
+$('#cancelToken').onclick = ()=>{ $('#tokenModal').hidden=true; };
+$('#clearToken').onclick = ()=>{
+  if(confirm('清除已保存的授权？下次抓取需重新粘贴令牌。')){ clearToken(); $('#tokenModal').hidden=true; toast('已清除授权', 'ok', 2000); }
+};
 load();
 </script>
 </body>
