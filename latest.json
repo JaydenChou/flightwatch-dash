@@ -1,571 +1,561 @@
 {
-    "updated_at":  "2026-12-11T00:14:47.764968+08:00",
-    "trip":  "2027春节 天津⇄海口",
-    "currency":  "CNY",
-    "note":  "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记；携程耗时≤5h）。最终以支付页为准。",
-    "thresholds":  {
-                       "combo":  3700,
-                       "outbound":  1700,
-                       "return":  2000
-                   },
-    "routes":  {
-                   "outbound":  {
-                                    "from":  "TSN",
-                                    "to":  "HAK",
-                                    "from_name":  "天津",
-                                    "to_name":  "海口",
-                                    "dates":  [
-                                                  "2027-02-02",
-                                                  "2027-02-03"
-                                              ]
-                                },
-                   "return":  {
-                                  "from":  "HAK",
-                                  "to":  "TSN",
-                                  "from_name":  "海口",
-                                  "to_name":  "天津",
-                                  "dates":  [
-                                                "2027-02-14",
-                                                "2027-02-15"
-                                            ]
-                              }
-               },
-    "prices":  {
-                   "outbound":  {
-                                    "2027-02-02":  {
-                                                       "platforms":  {
-                                                                         "tongcheng":  {
-                                                                                           "direct_min":  1820.0,
-                                                                                           "all_count":  6,
-                                                                                           "direct_count":  5,
-                                                                                           "direct_flights":  [
-                                                                                                                  {
-                                                                                                                      "flight_no":  "CA2881",
-                                                                                                                      "airline":  "中国国际航空",
-                                                                                                                      "dep":  "15:55",
-                                                                                                                      "arr":  "20:00",
-                                                                                                                      "price":  1820.0
-                                                                                                                  },
-                                                                                                                  {
-                                                                                                                      "flight_no":  "MF8859",
-                                                                                                                      "airline":  "厦门航空",
-                                                                                                                      "dep":  "08:55",
-                                                                                                                      "arr":  "13:00",
-                                                                                                                      "price":  2250.0
-                                                                                                                  },
-                                                                                                                  {
-                                                                                                                      "flight_no":  "CA2883",
-                                                                                                                      "airline":  "中国国际航空",
-                                                                                                                      "dep":  "12:15",
-                                                                                                                      "arr":  "15:55",
-                                                                                                                      "price":  2250.0
-                                                                                                                  },
-                                                                                                                  {
-                                                                                                                      "flight_no":  "3U6351",
-                                                                                                                      "airline":  "四川航空",
-                                                                                                                      "dep":  "07:00",
-                                                                                                                      "arr":  "10:40",
-                                                                                                                      "price":  2470.0
-                                                                                                                  },
-                                                                                                                  {
-                                                                                                                      "flight_no":  "GS7865",
-                                                                                                                      "airline":  "新海航｜天津航空",
-                                                                                                                      "dep":  "13:50",
-                                                                                                                      "arr":  "17:40",
-                                                                                                                      "price":  2470.0
-                                                                                                                  }
-                                                                                                              ]
-                                                                                       },
-                                                                         "qunar":  {
-                                                                                       "direct_min":  1820.0,
-                                                                                       "all_count":  39,
-                                                                                       "direct_count":  15,
-                                                                                       "direct_flights":  [
-                                                                                                              {
-                                                                                                                  "flight_no":  "CA2881",
-                                                                                                                  "airline":  "国航CA2881 波音737(中)",
-                                                                                                                  "dep":  "15:55",
-                                                                                                                  "arr":  "20:00",
-                                                                                                                  "price":  1820.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "MF8859",
-                                                                                                                  "airline":  "厦航MF8859 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "3U2767",
-                                                                                                                  "airline":  "川航3U2767 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "CZ4494",
-                                                                                                                  "airline":  "南航CZ4494 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "G59461",
-                                                                                                                  "airline":  "华夏航G59461 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "NS8859",
-                                                                                                                  "airline":  "河北航NS8859 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "CA2883",
-                                                                                                                  "airline":  "国航CA2883 波音737(中)",
-                                                                                                                  "dep":  "12:15",
-                                                                                                                  "arr":  "15:55",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "3U6351",
-                                                                                                                  "airline":  "川航3U6351 空客320(中)",
-                                                                                                                  "dep":  "07:00",
-                                                                                                                  "arr":  "10:40",
-                                                                                                                  "price":  2470.0
-                                                                                                              }
-                                                                                                          ]
-                                                                                   },
-                                                                         "ctrip":  {
-                                                                                       "direct_min":  null,
-                                                                                       "all_count":  0,
-                                                                                       "direct_count":  0,
-                                                                                       "direct_flights":  [
-
-                                                                                                          ],
-                                                                                       "error":  "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title=\u0027\u0027 body=whaleguard blockId: ebe3378c-5ff2-4930-b304-5609d82abb2d "
-                                                                                   }
-                                                                     },
-                                                       "best":  1820.0,
-                                                       "best_platform":  "tongcheng"
-                                                   },
-                                    "2027-02-03":  {
-                                                       "platforms":  {
-                                                                         "tongcheng":  {
-                                                                                           "direct_min":  2250.0,
-                                                                                           "all_count":  6,
-                                                                                           "direct_count":  5,
-                                                                                           "direct_flights":  [
-                                                                                                                  {
-                                                                                                                      "flight_no":  "MF8859",
-                                                                                                                      "airline":  "厦门航空",
-                                                                                                                      "dep":  "08:55",
-                                                                                                                      "arr":  "13:00",
-                                                                                                                      "price":  2250.0
-                                                                                                                  },
-                                                                                                                  {
-                                                                                                                      "flight_no":  "CA2883",
-                                                                                                                      "airline":  "中国国际航空",
-                                                                                                                      "dep":  "12:00",
-                                                                                                                      "arr":  "15:55",
-                                                                                                                      "price":  2250.0
-                                                                                                                  },
-                                                                                                                  {
-                                                                                                                      "flight_no":  "CA2881",
-                                                                                                                      "airline":  "中国国际航空",
-                                                                                                                      "dep":  "16:15",
-                                                                                                                      "arr":  "20:00",
-                                                                                                                      "price":  2250.0
-                                                                                                                  },
-                                                                                                                  {
-                                                                                                                      "flight_no":  "3U6351",
-                                                                                                                      "airline":  "四川航空",
-                                                                                                                      "dep":  "07:00",
-                                                                                                                      "arr":  "10:35",
-                                                                                                                      "price":  2470.0
-                                                                                                                  },
-                                                                                                                  {
-                                                                                                                      "flight_no":  "GS7865",
-                                                                                                                      "airline":  "新海航｜天津航空",
-                                                                                                                      "dep":  "13:50",
-                                                                                                                      "arr":  "17:40",
-                                                                                                                      "price":  2470.0
-                                                                                                                  }
-                                                                                                              ]
-                                                                                       },
-                                                                         "qunar":  {
-                                                                                       "direct_min":  2250.0,
-                                                                                       "all_count":  38,
-                                                                                       "direct_count":  15,
-                                                                                       "direct_flights":  [
-                                                                                                              {
-                                                                                                                  "flight_no":  "MF8859",
-                                                                                                                  "airline":  "厦航MF8859 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "3U2767",
-                                                                                                                  "airline":  "川航3U2767 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "CZ4494",
-                                                                                                                  "airline":  "南航CZ4494 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "G59461",
-                                                                                                                  "airline":  "华夏航G59461 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "NS8859",
-                                                                                                                  "airline":  "河北航NS8859 737-800",
-                                                                                                                  "dep":  "08:55",
-                                                                                                                  "arr":  "13:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "CA2883",
-                                                                                                                  "airline":  "国航CA2883 波音737(中)",
-                                                                                                                  "dep":  "12:00",
-                                                                                                                  "arr":  "15:55",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "CA2881",
-                                                                                                                  "airline":  "国航CA2881 波音737(中)",
-                                                                                                                  "dep":  "16:15",
-                                                                                                                  "arr":  "20:00",
-                                                                                                                  "price":  2250.0
-                                                                                                              },
-                                                                                                              {
-                                                                                                                  "flight_no":  "3U6351",
-                                                                                                                  "airline":  "川航3U6351 空客320(中)",
-                                                                                                                  "dep":  "07:00",
-                                                                                                                  "arr":  "10:35",
-                                                                                                                  "price":  2470.0
-                                                                                                              }
-                                                                                                          ]
-                                                                                   },
-                                                                         "ctrip":  {
-                                                                                       "direct_min":  null,
-                                                                                       "all_count":  0,
-                                                                                       "direct_count":  0,
-                                                                                       "direct_flights":  [
-
-                                                                                                          ],
-                                                                                       "error":  "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title=\u0027\u0027 body=whaleguard blockId: 4bac757d-aa90-4ccb-8b09-b6b9c828d42f "
-                                                                                   }
-                                                                     },
-                                                       "best":  2250.0,
-                                                       "best_platform":  "tongcheng"
-                                                   }
-                                },
-                   "return":  {
-                                  "2027-02-14":  {
-                                                     "platforms":  {
-                                                                       "tongcheng":  {
-                                                                                         "direct_min":  2250.0,
-                                                                                         "all_count":  5,
-                                                                                         "direct_count":  5,
-                                                                                         "direct_flights":  [
-                                                                                                                {
-                                                                                                                    "flight_no":  "MF8860",
-                                                                                                                    "airline":  "厦门航空",
-                                                                                                                    "dep":  "14:00",
-                                                                                                                    "arr":  "17:40",
-                                                                                                                    "price":  2250.0
-                                                                                                                },
-                                                                                                                {
-                                                                                                                    "flight_no":  "CA2884",
-                                                                                                                    "airline":  "中国国际航空",
-                                                                                                                    "dep":  "16:55",
-                                                                                                                    "arr":  "20:40",
-                                                                                                                    "price":  2250.0
-                                                                                                                },
-                                                                                                                {
-                                                                                                                    "flight_no":  "CA2882",
-                                                                                                                    "airline":  "中国国际航空",
-                                                                                                                    "dep":  "21:00",
-                                                                                                                    "arr":  "00:40",
-                                                                                                                    "price":  2250.0
-                                                                                                                },
-                                                                                                                {
-                                                                                                                    "flight_no":  "3U6352",
-                                                                                                                    "airline":  "四川航空",
-                                                                                                                    "dep":  "11:45",
-                                                                                                                    "arr":  "15:30",
-                                                                                                                    "price":  2470.0
-                                                                                                                },
-                                                                                                                {
-                                                                                                                    "flight_no":  "GS7866",
-                                                                                                                    "airline":  "新海航｜天津航空",
-                                                                                                                    "dep":  "14:15",
-                                                                                                                    "arr":  "17:50",
-                                                                                                                    "price":  2470.0
-                                                                                                                }
-                                                                                                            ]
-                                                                                     },
-                                                                       "qunar":  {
-                                                                                     "direct_min":  2250.0,
-                                                                                     "all_count":  41,
-                                                                                     "direct_count":  14,
-                                                                                     "direct_flights":  [
-                                                                                                            {
-                                                                                                                "flight_no":  "MF8860",
-                                                                                                                "airline":  "厦航MF8860 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "3U2768",
-                                                                                                                "airline":  "川航3U2768 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "CZ4495",
-                                                                                                                "airline":  "南航CZ4495 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "G59462",
-                                                                                                                "airline":  "华夏航G59462 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "NS8860",
-                                                                                                                "airline":  "河北航NS8860 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "CA2884",
-                                                                                                                "airline":  "国航CA2884 波音737(中)",
-                                                                                                                "dep":  "16:55",
-                                                                                                                "arr":  "20:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "CA2882",
-                                                                                                                "airline":  "国航CA2882 波音737(中)",
-                                                                                                                "dep":  "21:00",
-                                                                                                                "arr":  "00:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "3U6352",
-                                                                                                                "airline":  "川航3U6352 空客320(中)",
-                                                                                                                "dep":  "11:45",
-                                                                                                                "arr":  "15:30",
-                                                                                                                "price":  2470.0
-                                                                                                            }
-                                                                                                        ]
-                                                                                 },
-                                                                       "ctrip":  {
-                                                                                     "direct_min":  null,
-                                                                                     "all_count":  0,
-                                                                                     "direct_count":  0,
-                                                                                     "direct_flights":  [
-
-                                                                                                        ],
-                                                                                     "error":  "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title=\u0027\u0027 body=whaleguard blockId: a78b4619-0c46-4864-b26f-15ade547871f "
-                                                                                 }
-                                                                   },
-                                                     "best":  2250.0,
-                                                     "best_platform":  "tongcheng"
-                                                 },
-                                  "2027-02-15":  {
-                                                     "platforms":  {
-                                                                       "tongcheng":  {
-                                                                                         "direct_min":  2250.0,
-                                                                                         "all_count":  5,
-                                                                                         "direct_count":  5,
-                                                                                         "direct_flights":  [
-                                                                                                                {
-                                                                                                                    "flight_no":  "MF8860",
-                                                                                                                    "airline":  "厦门航空",
-                                                                                                                    "dep":  "14:00",
-                                                                                                                    "arr":  "17:40",
-                                                                                                                    "price":  2250.0
-                                                                                                                },
-                                                                                                                {
-                                                                                                                    "flight_no":  "CA2884",
-                                                                                                                    "airline":  "中国国际航空",
-                                                                                                                    "dep":  "16:55",
-                                                                                                                    "arr":  "20:40",
-                                                                                                                    "price":  2250.0
-                                                                                                                },
-                                                                                                                {
-                                                                                                                    "flight_no":  "CA2882",
-                                                                                                                    "airline":  "中国国际航空",
-                                                                                                                    "dep":  "21:00",
-                                                                                                                    "arr":  "00:40",
-                                                                                                                    "price":  2250.0
-                                                                                                                },
-                                                                                                                {
-                                                                                                                    "flight_no":  "3U6352",
-                                                                                                                    "airline":  "四川航空",
-                                                                                                                    "dep":  "11:45",
-                                                                                                                    "arr":  "15:30",
-                                                                                                                    "price":  2470.0
-                                                                                                                },
-                                                                                                                {
-                                                                                                                    "flight_no":  "GS7866",
-                                                                                                                    "airline":  "新海航｜天津航空",
-                                                                                                                    "dep":  "14:15",
-                                                                                                                    "arr":  "17:40",
-                                                                                                                    "price":  2470.0
-                                                                                                                }
-                                                                                                            ]
-                                                                                     },
-                                                                       "qunar":  {
-                                                                                     "direct_min":  2250.0,
-                                                                                     "all_count":  39,
-                                                                                     "direct_count":  14,
-                                                                                     "direct_flights":  [
-                                                                                                            {
-                                                                                                                "flight_no":  "MF8860",
-                                                                                                                "airline":  "厦航MF8860 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "3U2768",
-                                                                                                                "airline":  "川航3U2768 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "CZ4495",
-                                                                                                                "airline":  "南航CZ4495 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "G59462",
-                                                                                                                "airline":  "华夏航G59462 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "NS8860",
-                                                                                                                "airline":  "河北航NS8860 737-800",
-                                                                                                                "dep":  "14:00",
-                                                                                                                "arr":  "17:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "CA2884",
-                                                                                                                "airline":  "国航CA2884 波音737(中)",
-                                                                                                                "dep":  "16:55",
-                                                                                                                "arr":  "20:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "CA2882",
-                                                                                                                "airline":  "国航CA2882 波音737(中)",
-                                                                                                                "dep":  "21:00",
-                                                                                                                "arr":  "00:40",
-                                                                                                                "price":  2250.0
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "flight_no":  "3U6352",
-                                                                                                                "airline":  "川航3U6352 空客320(中)",
-                                                                                                                "dep":  "11:45",
-                                                                                                                "arr":  "15:30",
-                                                                                                                "price":  2470.0
-                                                                                                            }
-                                                                                                        ]
-                                                                                 },
-                                                                       "ctrip":  {
-                                                                                     "direct_min":  null,
-                                                                                     "all_count":  0,
-                                                                                     "direct_count":  0,
-                                                                                     "direct_flights":  [
-
-                                                                                                        ],
-                                                                                     "error":  "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title=\u0027\u0027 body=whaleguard blockId: 1a442f2b-9894-4d5b-8e4a-73e00ee638d6 "
-                                                                                 }
-                                                                   },
-                                                     "best":  2250.0,
-                                                     "best_platform":  "tongcheng"
-                                                 }
-                              }
-               },
-    "combos":  [
-                   {
-                       "outbound":  "2027-02-02",
-                       "return":  "2027-02-14",
-                       "outbound_price":  1820.0,
-                       "return_price":  2250.0,
-                       "total":  4070.0,
-                       "gap":  370
-                   },
-                   {
-                       "outbound":  "2027-02-02",
-                       "return":  "2027-02-15",
-                       "outbound_price":  1820.0,
-                       "return_price":  2250.0,
-                       "total":  4070.0,
-                       "gap":  370
-                   },
-                   {
-                       "outbound":  "2027-02-03",
-                       "return":  "2027-02-14",
-                       "outbound_price":  2250.0,
-                       "return_price":  2250.0,
-                       "total":  4500.0,
-                       "gap":  800
-                   },
-                   {
-                       "outbound":  "2027-02-03",
-                       "return":  "2027-02-15",
-                       "outbound_price":  2250.0,
-                       "return_price":  2250.0,
-                       "total":  4500.0,
-                       "gap":  800
-                   }
-               ],
-    "best_combo":  {
-                       "outbound":  "2027-02-02",
-                       "return":  "2027-02-14",
-                       "outbound_price":  1820.0,
-                       "return_price":  2250.0,
-                       "total":  4070.0,
-                       "gap":  370
-                   },
-    "triggered":  false,
-    "hits":  [
-
-             ],
-    "errors":  [
-                   "携程 2027-02-02: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title=\u0027\u0027 body=whaleguard blockId: ebe3378c-5ff2-4930-b304-5609d82abb2d ",
-                   "携程 2027-02-03: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title=\u0027\u0027 body=whaleguard blockId: 4bac757d-aa90-4ccb-8b09-b6b9c828d42f ",
-                   "携程 2027-02-14: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title=\u0027\u0027 body=whaleguard blockId: a78b4619-0c46-4864-b26f-15ade547871f ",
-                   "携程 2027-02-15: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title=\u0027\u0027 body=whaleguard blockId: 1a442f2b-9894-4d5b-8e4a-73e00ee638d6 "
-               ]
+  "updated_at": "2026-12-11T00:36:02.451173+08:00",
+  "trip": "2027春节 天津⇄海口",
+  "currency": "CNY",
+  "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记；携程耗时≤5h）。最终以支付页为准。",
+  "thresholds": {
+    "combo": 3700,
+    "outbound": 1700,
+    "return": 2000
+  },
+  "routes": {
+    "outbound": {
+      "from": "TSN",
+      "to": "HAK",
+      "from_name": "天津",
+      "to_name": "海口",
+      "dates": [
+        "2027-02-02",
+        "2027-02-03"
+      ]
+    },
+    "return": {
+      "from": "HAK",
+      "to": "TSN",
+      "from_name": "海口",
+      "to_name": "天津",
+      "dates": [
+        "2027-02-14",
+        "2027-02-15"
+      ]
+    }
+  },
+  "prices": {
+    "outbound": {
+      "2027-02-02": {
+        "platforms": {
+          "tongcheng": {
+            "direct_min": 1820.0,
+            "all_count": 6,
+            "direct_count": 5,
+            "direct_flights": [
+              {
+                "flight_no": "CA2881",
+                "airline": "中国国际航空",
+                "dep": "15:55",
+                "arr": "20:00",
+                "price": 1820.0
+              },
+              {
+                "flight_no": "MF8859",
+                "airline": "厦门航空",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2883",
+                "airline": "中国国际航空",
+                "dep": "12:15",
+                "arr": "15:55",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U6351",
+                "airline": "四川航空",
+                "dep": "07:00",
+                "arr": "10:40",
+                "price": 2470.0
+              },
+              {
+                "flight_no": "GS7865",
+                "airline": "新海航｜天津航空",
+                "dep": "13:50",
+                "arr": "17:40",
+                "price": 2470.0
+              }
+            ]
+          },
+          "qunar": {
+            "direct_min": 1820.0,
+            "all_count": 39,
+            "direct_count": 15,
+            "direct_flights": [
+              {
+                "flight_no": "CA2881",
+                "airline": "国航CA2881 波音737(中)",
+                "dep": "15:55",
+                "arr": "20:00",
+                "price": 1820.0
+              },
+              {
+                "flight_no": "MF8859",
+                "airline": "厦航MF8859 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U2767",
+                "airline": "川航3U2767 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CZ4494",
+                "airline": "南航CZ4494 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "G59461",
+                "airline": "华夏航G59461 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "NS8859",
+                "airline": "河北航NS8859 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2883",
+                "airline": "国航CA2883 波音737(中)",
+                "dep": "12:15",
+                "arr": "15:55",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U6351",
+                "airline": "川航3U6351 空客320(中)",
+                "dep": "07:00",
+                "arr": "10:40",
+                "price": 2470.0
+              }
+            ]
+          },
+          "ctrip": {
+            "direct_min": null,
+            "all_count": 0,
+            "direct_count": 0,
+            "direct_flights": [],
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 8b38aa9a-27e5-49ba-92b4-597e9c33cd87 "
+          }
+        },
+        "best": 1820.0,
+        "best_platform": "tongcheng"
+      },
+      "2027-02-03": {
+        "platforms": {
+          "tongcheng": {
+            "direct_min": 2250.0,
+            "all_count": 6,
+            "direct_count": 5,
+            "direct_flights": [
+              {
+                "flight_no": "MF8859",
+                "airline": "厦门航空",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2883",
+                "airline": "中国国际航空",
+                "dep": "12:00",
+                "arr": "15:55",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2881",
+                "airline": "中国国际航空",
+                "dep": "16:15",
+                "arr": "20:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U6351",
+                "airline": "四川航空",
+                "dep": "07:00",
+                "arr": "10:35",
+                "price": 2470.0
+              },
+              {
+                "flight_no": "GS7865",
+                "airline": "新海航｜天津航空",
+                "dep": "13:50",
+                "arr": "17:40",
+                "price": 2470.0
+              }
+            ]
+          },
+          "qunar": {
+            "direct_min": 2250.0,
+            "all_count": 38,
+            "direct_count": 15,
+            "direct_flights": [
+              {
+                "flight_no": "MF8859",
+                "airline": "厦航MF8859 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U2767",
+                "airline": "川航3U2767 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CZ4494",
+                "airline": "南航CZ4494 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "G59461",
+                "airline": "华夏航G59461 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "NS8859",
+                "airline": "河北航NS8859 737-800",
+                "dep": "08:55",
+                "arr": "13:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2883",
+                "airline": "国航CA2883 波音737(中)",
+                "dep": "12:00",
+                "arr": "15:55",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2881",
+                "airline": "国航CA2881 波音737(中)",
+                "dep": "16:15",
+                "arr": "20:00",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U6351",
+                "airline": "川航3U6351 空客320(中)",
+                "dep": "07:00",
+                "arr": "10:35",
+                "price": 2470.0
+              }
+            ]
+          },
+          "ctrip": {
+            "direct_min": null,
+            "all_count": 0,
+            "direct_count": 0,
+            "direct_flights": [],
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: 973051cd-a373-43a2-8bb2-1725e800c531 "
+          }
+        },
+        "best": 2250.0,
+        "best_platform": "tongcheng"
+      }
+    },
+    "return": {
+      "2027-02-14": {
+        "platforms": {
+          "tongcheng": {
+            "direct_min": 2250.0,
+            "all_count": 5,
+            "direct_count": 5,
+            "direct_flights": [
+              {
+                "flight_no": "MF8860",
+                "airline": "厦门航空",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2884",
+                "airline": "中国国际航空",
+                "dep": "16:55",
+                "arr": "20:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2882",
+                "airline": "中国国际航空",
+                "dep": "21:00",
+                "arr": "00:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U6352",
+                "airline": "四川航空",
+                "dep": "11:45",
+                "arr": "15:30",
+                "price": 2470.0
+              },
+              {
+                "flight_no": "GS7866",
+                "airline": "新海航｜天津航空",
+                "dep": "14:15",
+                "arr": "17:50",
+                "price": 2470.0
+              }
+            ]
+          },
+          "qunar": {
+            "direct_min": 2250.0,
+            "all_count": 41,
+            "direct_count": 14,
+            "direct_flights": [
+              {
+                "flight_no": "MF8860",
+                "airline": "厦航MF8860 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U2768",
+                "airline": "川航3U2768 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CZ4495",
+                "airline": "南航CZ4495 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "G59462",
+                "airline": "华夏航G59462 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "NS8860",
+                "airline": "河北航NS8860 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2884",
+                "airline": "国航CA2884 波音737(中)",
+                "dep": "16:55",
+                "arr": "20:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2882",
+                "airline": "国航CA2882 波音737(中)",
+                "dep": "21:00",
+                "arr": "00:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U6352",
+                "airline": "川航3U6352 空客320(中)",
+                "dep": "11:45",
+                "arr": "15:30",
+                "price": 2470.0
+              }
+            ]
+          },
+          "ctrip": {
+            "direct_min": null,
+            "all_count": 0,
+            "direct_count": 0,
+            "direct_flights": [],
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: 994895ce-4856-46a0-9cfd-7bddb6058058 "
+          }
+        },
+        "best": 2250.0,
+        "best_platform": "tongcheng"
+      },
+      "2027-02-15": {
+        "platforms": {
+          "tongcheng": {
+            "direct_min": 2250.0,
+            "all_count": 5,
+            "direct_count": 5,
+            "direct_flights": [
+              {
+                "flight_no": "MF8860",
+                "airline": "厦门航空",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2884",
+                "airline": "中国国际航空",
+                "dep": "16:55",
+                "arr": "20:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2882",
+                "airline": "中国国际航空",
+                "dep": "21:00",
+                "arr": "00:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U6352",
+                "airline": "四川航空",
+                "dep": "11:45",
+                "arr": "15:30",
+                "price": 2470.0
+              },
+              {
+                "flight_no": "GS7866",
+                "airline": "新海航｜天津航空",
+                "dep": "14:15",
+                "arr": "17:40",
+                "price": 2470.0
+              }
+            ]
+          },
+          "qunar": {
+            "direct_min": 2250.0,
+            "all_count": 39,
+            "direct_count": 14,
+            "direct_flights": [
+              {
+                "flight_no": "MF8860",
+                "airline": "厦航MF8860 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U2768",
+                "airline": "川航3U2768 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CZ4495",
+                "airline": "南航CZ4495 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "G59462",
+                "airline": "华夏航G59462 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "NS8860",
+                "airline": "河北航NS8860 737-800",
+                "dep": "14:00",
+                "arr": "17:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2884",
+                "airline": "国航CA2884 波音737(中)",
+                "dep": "16:55",
+                "arr": "20:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2882",
+                "airline": "国航CA2882 波音737(中)",
+                "dep": "21:00",
+                "arr": "00:40",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "3U6352",
+                "airline": "川航3U6352 空客320(中)",
+                "dep": "11:45",
+                "arr": "15:30",
+                "price": 2470.0
+              }
+            ]
+          },
+          "ctrip": {
+            "direct_min": null,
+            "all_count": 0,
+            "direct_count": 0,
+            "direct_flights": [],
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: ae424650-da23-44a9-93ce-4c5b72752b68 "
+          }
+        },
+        "best": 2250.0,
+        "best_platform": "tongcheng"
+      }
+    }
+  },
+  "combos": [
+    {
+      "outbound": "2027-02-02",
+      "return": "2027-02-14",
+      "outbound_price": 1820.0,
+      "return_price": 2250.0,
+      "total": 4070.0,
+      "gap": 370
+    },
+    {
+      "outbound": "2027-02-02",
+      "return": "2027-02-15",
+      "outbound_price": 1820.0,
+      "return_price": 2250.0,
+      "total": 4070.0,
+      "gap": 370
+    },
+    {
+      "outbound": "2027-02-03",
+      "return": "2027-02-14",
+      "outbound_price": 2250.0,
+      "return_price": 2250.0,
+      "total": 4500.0,
+      "gap": 800
+    },
+    {
+      "outbound": "2027-02-03",
+      "return": "2027-02-15",
+      "outbound_price": 2250.0,
+      "return_price": 2250.0,
+      "total": 4500.0,
+      "gap": 800
+    }
+  ],
+  "best_combo": {
+    "outbound": "2027-02-02",
+    "return": "2027-02-14",
+    "outbound_price": 1820.0,
+    "return_price": 2250.0,
+    "total": 4070.0,
+    "gap": 370
+  },
+  "triggered": false,
+  "hits": [],
+  "errors": [
+    "携程 2027-02-02: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 8b38aa9a-27e5-49ba-92b4-597e9c33cd87 ",
+    "携程 2027-02-03: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: 973051cd-a373-43a2-8bb2-1725e800c531 ",
+    "携程 2027-02-14: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: 994895ce-4856-46a0-9cfd-7bddb6058058 ",
+    "携程 2027-02-15: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: ae424650-da23-44a9-93ce-4c5b72752b68 "
+  ]
 }
