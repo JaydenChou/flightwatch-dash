@@ -50,20 +50,28 @@
 
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;
     box-shadow:var(--shadow);overflow:hidden}
+  /* 每条线路的专属色（含浅色主题） */
+  .panel.tj{--city:#4f8cff;--city-soft:rgba(79,140,255,.18)}
+  .panel.bj{--city:#c084fc;--city-soft:rgba(192,132,252,.18)}
+  html[data-theme="light"] .panel.tj{--city:#1a73e8;--city-soft:rgba(26,115,232,.11)}
+  html[data-theme="light"] .panel.bj{--city:#8b3ff5;--city-soft:rgba(139,63,245,.11)}
   .panel .phead{display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:13px 15px 11px;border-top:4px solid var(--city);background:var(--panel)}
   .panel .phead .city{display:flex;align-items:center;gap:9px}
   .dot{width:10px;height:10px;border-radius:50%;background:var(--city);
-    box-shadow:0 0 0 4px color-mix(in srgb, var(--city) 22%, transparent)}
+    box-shadow:0 0 0 4px var(--city-soft)}
   .phead .name{font-size:18px;font-weight:900;letter-spacing:.5px}
   .phead .th{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
   .phead .hits{font-size:11px;color:var(--ok);font-weight:700;white-space:nowrap}
 
-  .pbody{padding:4px 13px 13px}
-  .sec{margin-top:12px}
-  .sec-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;
-    letter-spacing:1.5px;color:var(--sub);margin:0 0 6px}
-  .sec-h::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--city)}
+  .pbody{padding:10px 11px 13px}
+  /* 三个分组：各成一块，胶囊标题强反差 */
+  .sec{margin-top:11px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:13px;padding:9px 10px 6px}
+  .sec:first-child{margin-top:2px}
+  .sec-h{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;
+    letter-spacing:1px;color:var(--city);background:var(--city-soft);
+    border-radius:999px;padding:4px 13px;margin:0 0 8px}
 
   .drow{display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:9px 4px;border-bottom:1px dashed var(--line)}
@@ -72,7 +80,7 @@
   .chips{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
   .chip{font-size:11px;color:var(--sub);background:var(--panel2);border:1px solid var(--line);
     border-radius:6px;padding:1px 7px;white-space:nowrap}
-  .chip.low{color:var(--accent);border-color:color-mix(in srgb, var(--accent) 55%, transparent);font-weight:800}
+  .chip.low{color:var(--accent);border-color:var(--accent);font-weight:800}
   .chip.off{color:var(--muted)}
   .dprice{font-size:22px;font-weight:900;color:var(--accent);white-space:nowrap;
     display:flex;align-items:center;gap:6px}
@@ -174,7 +182,6 @@
 <script>
 const $ = s => document.querySelector(s);
 const PLAT = {tongcheng:'同程', qunar:'去哪儿'};
-const CITY_COLOR = {tj:'var(--tj)', bj:'var(--bj)'};
 const DISPATCH_API = 'https://api.github.com/repos/JaydenChou/flightwatch/actions/workflows/monitor.yml/dispatches';
 const TOKEN_KEY = 'fw_gh_token';
 const THEME_KEY = 'fw_theme';
@@ -293,7 +300,6 @@ function tripPanel(t){
   const th = t.thresholds||{};
   const r = t.routes||{};
   const o = r.outbound||{}, b = r.return||{};
-  const color = CITY_COLOR[t.id] || 'var(--tj)';
   const outPrices = (t.prices||{}).outbound||{};
   const retPrices = (t.prices||{}).return||{};
   const hits = (t.hits||[]).length;
@@ -308,7 +314,7 @@ function tripPanel(t){
   });
   if(!comboRows) comboRows = '<div class="det-day">暂无组合数据</div>';
 
-  return `<section class="panel" style="--city:${color}">
+  return `<section class="panel ${t.id||''}">
     <div class="phead">
       <div class="city">
         <span class="dot"></span>
