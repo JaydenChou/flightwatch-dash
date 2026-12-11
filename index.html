@@ -220,11 +220,14 @@ function dayFull(iso){
 }
 
 function orderedTrips(d){
-  const map = {};
-  (d.trips||[]).forEach(t=>{ map[t.id]=t; });
-  const list = [];
-  ORDER.forEach(id=>{ if(map[id]) list.push(map[id]); });
-  (d.trips||[]).forEach(t=>{ if(list.indexOf(t.id)<0) list.push(t); });
+  const map = {}, seen = {}, list = [];
+  (d.trips||[]).forEach(t=>{ map[t.id] = t; });
+  ORDER.forEach(id=>{
+    if(map[id] && !seen[id]){ seen[id] = 1; list.push(map[id]); }
+  });
+  (d.trips||[]).forEach(t=>{
+    if(t.id && !seen[t.id]){ seen[t.id] = 1; list.push(t); }
+  });
   return list;
 }
 
