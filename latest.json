@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T01:03:21.296154+08:00",
+  "updated_at": "2026-12-11T16:19:19.942698+08:00",
   "trip": "2027春节 天津⇄海口",
   "currency": "CNY",
   "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记；携程耗时≤5h）。最终以支付页为准。",
@@ -35,17 +35,10 @@
       "2027-02-02": {
         "platforms": {
           "tongcheng": {
-            "direct_min": 1820.0,
+            "direct_min": 2250.0,
             "all_count": 6,
             "direct_count": 5,
             "direct_flights": [
-              {
-                "flight_no": "CA2881",
-                "airline": "中国国际航空",
-                "dep": "15:55",
-                "arr": "20:00",
-                "price": 1820.0
-              },
               {
                 "flight_no": "MF8859",
                 "airline": "厦门航空",
@@ -58,6 +51,13 @@
                 "airline": "中国国际航空",
                 "dep": "12:15",
                 "arr": "15:55",
+                "price": 2250.0
+              },
+              {
+                "flight_no": "CA2881",
+                "airline": "中国国际航空",
+                "dep": "15:55",
+                "arr": "20:00",
                 "price": 2250.0
               },
               {
@@ -77,17 +77,10 @@
             ]
           },
           "qunar": {
-            "direct_min": 1820.0,
+            "direct_min": 2250.0,
             "all_count": 39,
             "direct_count": 15,
             "direct_flights": [
-              {
-                "flight_no": "CA2881",
-                "airline": "国航CA2881 波音737(中)",
-                "dep": "15:55",
-                "arr": "20:00",
-                "price": 1820.0
-              },
               {
                 "flight_no": "MF8859",
                 "airline": "厦航MF8859 737-800",
@@ -131,6 +124,13 @@
                 "price": 2250.0
               },
               {
+                "flight_no": "CA2881",
+                "airline": "国航CA2881 波音737(中)",
+                "dep": "15:55",
+                "arr": "20:00",
+                "price": 2250.0
+              },
+              {
                 "flight_no": "3U6351",
                 "airline": "川航3U6351 空客320(中)",
                 "dep": "07:00",
@@ -144,10 +144,10 @@
             "all_count": 0,
             "direct_count": 0,
             "direct_flights": [],
-            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 33648260-965a-47d0-9584-cfb2b7f64049 "
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 3e9fb518-1bf2-422f-b710-961476c970e9 "
           }
         },
-        "best": 1820.0,
+        "best": 2250.0,
         "best_platform": "tongcheng"
       },
       "2027-02-03": {
@@ -196,7 +196,7 @@
           },
           "qunar": {
             "direct_min": 2250.0,
-            "all_count": 38,
+            "all_count": 40,
             "direct_count": 15,
             "direct_flights": [
               {
@@ -262,7 +262,7 @@
             "all_count": 0,
             "direct_count": 0,
             "direct_flights": [],
-            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: c8806bf0-cf4f-4e67-b097-978d16740fd6 "
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: 86d24609-20d8-4733-a808-168b0f085abb "
           }
         },
         "best": 2250.0,
@@ -316,7 +316,7 @@
           },
           "qunar": {
             "direct_min": 2250.0,
-            "all_count": 41,
+            "all_count": 40,
             "direct_count": 14,
             "direct_flights": [
               {
@@ -382,7 +382,7 @@
             "all_count": 0,
             "direct_count": 0,
             "direct_flights": [],
-            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: cbb68425-f088-407c-b6df-ba18d699d2df "
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: 4c48ef5e-3fba-474e-97e2-fd6776251320 "
           }
         },
         "best": 2250.0,
@@ -434,7 +434,7 @@
           },
           "qunar": {
             "direct_min": 2250.0,
-            "all_count": 39,
+            "all_count": 38,
             "direct_count": 14,
             "direct_flights": [
               {
@@ -500,7 +500,7 @@
             "all_count": 0,
             "direct_count": 0,
             "direct_flights": [],
-            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: 844d77e6-f693-40ec-835e-37d2eb1d67c1 "
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: 058015d7-bc8e-4337-84e1-845f0d4d7fa7 "
           }
         },
         "best": 2250.0,
@@ -512,18 +512,18 @@
     {
       "outbound": "2027-02-02",
       "return": "2027-02-14",
-      "outbound_price": 1820.0,
+      "outbound_price": 2250.0,
       "return_price": 2250.0,
-      "total": 4070.0,
-      "gap": 370
+      "total": 4500.0,
+      "gap": 800
     },
     {
       "outbound": "2027-02-02",
       "return": "2027-02-15",
-      "outbound_price": 1820.0,
+      "outbound_price": 2250.0,
       "return_price": 2250.0,
-      "total": 4070.0,
-      "gap": 370
+      "total": 4500.0,
+      "gap": 800
     },
     {
       "outbound": "2027-02-03",
@@ -545,17 +545,17 @@
   "best_combo": {
     "outbound": "2027-02-02",
     "return": "2027-02-14",
-    "outbound_price": 1820.0,
+    "outbound_price": 2250.0,
     "return_price": 2250.0,
-    "total": 4070.0,
-    "gap": 370
+    "total": 4500.0,
+    "gap": 800
   },
   "triggered": false,
   "hits": [],
   "errors": [
-    "携程 2027-02-02: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 33648260-965a-47d0-9584-cfb2b7f64049 ",
-    "携程 2027-02-03: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: c8806bf0-cf4f-4e67-b097-978d16740fd6 ",
-    "携程 2027-02-14: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: cbb68425-f088-407c-b6df-ba18d699d2df ",
-    "携程 2027-02-15: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: 844d77e6-f693-40ec-835e-37d2eb1d67c1 "
+    "携程 2027-02-02: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 3e9fb518-1bf2-422f-b710-961476c970e9 ",
+    "携程 2027-02-03: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: 86d24609-20d8-4733-a808-168b0f085abb ",
+    "携程 2027-02-14: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: 4c48ef5e-3fba-474e-97e2-fd6776251320 ",
+    "携程 2027-02-15: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: 058015d7-bc8e-4337-84e1-845f0d4d7fa7 "
   ]
 }
