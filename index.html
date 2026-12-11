@@ -30,10 +30,13 @@
   .btn:disabled{opacity:.55;cursor:default}
   .note{font-size:12px;color:var(--sub);background:var(--card);border:1px solid var(--line);
     border-radius:10px;padding:9px 12px;margin-bottom:14px;line-height:1.6}
-  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--sub);margin-right:6px}
-  .pill.ok{background:rgba(46,204,113,.15);color:var(--ok)}
-  .pill.bad{background:rgba(255,90,90,.15);color:var(--bad)}
-  h2{font-size:14px;color:var(--sub);margin:18px 0 8px;font-weight:600;letter-spacing:1px}
+  .triphead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin:22px 0 6px;padding-top:14px;border-top:2px solid var(--line)}
+  .triphead:first-child{margin-top:6px;border-top:0;padding-top:0}
+  .triphead h2{font-size:17px;margin:0;color:var(--txt);font-weight:800;letter-spacing:.5px}
+  .thbar{font-size:11px;color:var(--muted)}
+  .thbar b{color:var(--sub)}
+  h3{font-size:13px;color:var(--sub);margin:14px 0 8px;font-weight:600;letter-spacing:1px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
   .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .date{font-size:16px;font-weight:700}
@@ -77,7 +80,7 @@
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
   .modal[hidden]{display:none}
   .modal-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
-  .modal-box h3{margin:0 0 8px;font-size:17px}
+  .modal-box h3{margin:0 0 8px;font-size:17px;color:var(--txt)}
   .modal-box ol{margin:8px 0;padding-left:20px;color:var(--sub);font-size:13px;line-height:1.7}
   .modal-box a{color:var(--accent)}
   .modal-box input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
@@ -102,11 +105,7 @@
   </header>
   <div class="note" id="note"></div>
 
-  <div id="outSec"><h2>去程 · 天津 → 海口</h2><div id="out"></div></div>
-  <div id="retSec"><h2>返程 · 海口 → 天津</h2><div id="ret"></div></div>
-
-  <h2>往返组合（直飞最低价相加）</h2>
-  <div id="combos"><div class="load"><span class="spinner"></span>加载中…</div></div>
+  <div id="sections"><div class="load"><span class="spinner"></span>加载中…</div></div>
 
   <div style="height:20px"></div>
 </div>
@@ -136,7 +135,7 @@
 </div>
 
 <div class="banner">
-  <div class="t">阈值：往返 <b>¥<span id="thCombo"></span></b> · 去程 <b>¥<span id="thOut"></span></b> · 返程 <b>¥<span id="thRet"></span></b><br><span id="updated" style="color:var(--muted)">—</span></div>
+  <div class="t">数据每 30 分钟自动更新，命中条件微信推送<br><span id="updated" style="color:var(--muted)">—</span></div>
   <button class="btn ghost" id="refresh2">↻</button>
 </div>
 
@@ -163,14 +162,19 @@ function fmtTime(iso){
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 function money(n){ return n==null ? '—' : '¥'+Math.round(n); }
-function dealClass(price, goal){ return price!=null && price < goal ? 'deal' : ''; }
+function dayLabel(iso){
+  const d = new Date(iso+'T00:00:00');
+  const w = ['日','一','二','三','四','五','六'];
+  return `${d.getMonth()+1}月${d.getDate()}日 周${w[d.getDay()]}`;
+}
 
-function renderDay(day, data, thresholds, dir){
+function renderDay(day, data, thresholds, dir, tripId){
   const goal = dir==='out' ? thresholds.outbound : thresholds.return;
   const best = data.best, bestPf = data.best_platform;
+  const platforms = data.platforms || {};
   let platHtml = '';
   ['tongcheng','qunar','ctrip'].forEach(pid=>{
-    const pf = data.platforms[pid] || {};
+    const pf = platforms[pid] || {};
     const cls = pf.error ? 'plat err' : 'plat';
     let val, cnt='';
     if(pf.error){ val = pf.error.replace(/TimeoutError.*exceeded\.?/i,'超时').slice(0,14); }
@@ -179,30 +183,29 @@ function renderDay(day, data, thresholds, dir){
     platHtml += `<div class="${cls}"><div class="name">${PLAT[pid]||pid}</div><div class="val">${val}</div><div class="cnt">${cnt}</div></div>`;
   });
   const flights = [];
-  (data.platforms.qunar?.direct_flights||[]).concat(data.platforms.tongcheng?.direct_flights||[]).concat(data.platforms.ctrip?.direct_flights||[]).forEach(f=>{
-    const key = f.flight_no+'|'+f.dep+'|'+f.arr+'|'+Math.round(f.price);
-    if(!flights.find(x=>x._k===key)) flights.push(Object.assign({_k:key},f));
+  ['qunar','tongcheng','ctrip'].forEach(pid=>{
+    ((platforms[pid]||{}).direct_flights||[]).forEach(f=>{
+      const key = f.flight_no+'|'+f.dep+'|'+f.arr+'|'+Math.round(f.price);
+      if(!flights.find(x=>x._k===key)) flights.push(Object.assign({_k:key},f));
+    });
   });
   flights.sort((a,b)=>a.price-b.price);
   let fltHtml = '';
   flights.slice(0,12).forEach(f=>{
     fltHtml += `<div class="flt"><span class="no">${f.flight_no||'?'}</span><span class="t">${f.dep||''}–${f.arr||''}</span><span class="p">${money(f.price)}</span></div>`;
   });
-  const dc = dealClass(best, goal);
+  const dc = (best!=null && best < goal) ? 'deal' : '';
+  const fid = `fl_${tripId}_${day}`;
   return `<div class="card">
     <div class="row">
       <div class="date">${dayLabel(day)}</div>
       <div class="best"><div class="price ${dc}">${money(best)}<small> 最低直飞</small></div><div class="pf">${bestPf?PLAT[bestPf]:'—'}${dc?' ✓ 达标':''}</div></div>
     </div>
     <div class="plats">${platHtml}</div>
-    ${fltHtml?`<div class="flights" id="fl_${day}">${fltHtml}</div><div class="toggle" onclick="document.getElementById('fl_${day}').classList.toggle('open');this.textContent=this.textContent.includes('展开')?'收起直飞航班 ▲':'展开直飞航班 ▼'">展开直飞航班 ▼</div>`:''}
+    ${fltHtml?`<div class="flights" id="${fid}">${fltHtml}</div><div class="toggle" onclick="document.getElementById('${fid}').classList.toggle('open');this.textContent=this.textContent.indexOf('展开')===0?'收起直飞航班 ▲':'展开直飞航班 ▼'">展开直飞航班 ▼</div>`:''}
   </div>`;
 }
-function dayLabel(iso){
-  const d = new Date(iso+'T00:00:00');
-  const w = ['日','一','二','三','四','五','六'];
-  return `${d.getMonth()+1}月${d.getDate()}日 周${w[d.getDay()]}`;
-}
+
 function renderCombos(combos, threshold){
   if(!combos || !combos.length) return '<div class="card" style="text-align:center;color:var(--muted)">暂无组合数据</div>';
   let h = '<table><thead><tr><th>去</th><th>返</th><th>去价</th><th>返价</th><th>合计</th><th>状态</th></tr></thead><tbody>';
@@ -214,9 +217,24 @@ function renderCombos(combos, threshold){
   h += '</tbody></table>';
   return h;
 }
+
+function renderTrip(t){
+  const th = t.thresholds || {};
+  const r = t.routes || {};
+  let h = `<div class="triphead"><h2>${t.label||''}</h2><div class="thbar">往返 &lt; <b>¥${th.combo}</b> · 去程 &lt; <b>¥${th.outbound}</b> · 返程 &lt; <b>¥${th.return}</b></div></div>`;
+  const out = (t.prices||{}).outbound||{}, ret = (t.prices||{}).return||{};
+  h += `<h3>去程 · ${r.outbound.from_name} → ${r.outbound.to_name}</h3>`;
+  (r?.outbound?.dates||Object.keys(out)).forEach(day=>{ h += renderDay(day, out[day]||{}, th, 'out', t.id); });
+  h += `<h3>返程 · ${r.return.from_name} → ${r.return.to_name}</h3>`;
+  (r?.return?.dates||Object.keys(ret)).forEach(day=>{ h += renderDay(day, ret[day]||{}, th, 'ret', t.id); });
+  h += `<h3>往返组合（直飞最低价相加）</h3>`;
+  h += renderCombos(t.combos, th.combo);
+  return h;
+}
+
 let CURRENT_UPDATED = '';
 async function load(){
-  $('#out').innerHTML = $('#ret').innerHTML = '<div class="load"><span class="spinner"></span>加载中…</div>';
+  $('#sections').innerHTML = '<div class="load"><span class="spinner"></span>加载中…</div>';
   try{
     const r = await fetch('latest.json?t='+Date.now(), {cache:'no-store'});
     if(!r.ok) throw new Error('HTTP '+r.status);
@@ -225,26 +243,21 @@ async function load(){
     $('#trip').textContent = d.trip || '机票监控';
     const note = [d.note||'', '数据每30分钟自动更新 · 命中条件微信推送 · 点「⚡立即抓取」可马上重抓'].filter(Boolean).join(' ｜ ');
     $('#note').innerHTML = note;
-    const th = d.thresholds || {};
-    $('#thCombo').textContent = th.combo; $('#thOut').textContent = th.outbound; $('#thRet').textContent = th.return;
-    $('#updated').textContent = '更新于 '+fmtTime(d.updated_at);
-    let oh='', rh='';
-    const out = d.prices?.outbound||{}, ret = d.prices?.return||{};
-    (d.routes?.outbound?.dates||Object.keys(out)).forEach(day=>{ oh += renderDay(day, out[day]||{}, th, 'out'); });
-    (d.routes?.return?.dates||Object.keys(ret)).forEach(day=>{ rh += renderDay(day, ret[day]||{}, th, 'ret'); });
-    $('#out').innerHTML = oh || '<div class="card" style="color:var(--muted)">无数据</div>';
-    $('#ret').innerHTML = rh || '<div class="card" style="color:var(--muted)">无数据</div>';
-    $('#combos').innerHTML = renderCombos(d.combos, th.combo);
+    let hits = d.hits || [];
+    $('#updated').textContent = '更新于 '+fmtTime(d.updated_at) + (hits.length ? ` · 命中 ${hits.length} 项` : ' · 暂无命中');
+    const trips = d.trips || [];
+    $('#sections').innerHTML = trips.length
+      ? trips.map(renderTrip).join('')
+      : '<div class="card" style="color:var(--muted)">暂无数据</div>';
   }catch(e){
-    $('#out').innerHTML = `<div class="card" style="color:var(--bad)">加载失败：${e.message}<br><span style="color:var(--muted);font-size:12px">请检查网络，或稍后点刷新</span></div>`;
-    $('#ret').innerHTML=''; $('#combos').innerHTML='';
+    $('#sections').innerHTML = `<div class="card" style="color:var(--bad)">加载失败：${e.message}<br><span style="color:var(--muted);font-size:12px">请检查网络，或稍后点刷新</span></div>`;
   }
 }
 
 async function waitForNewData(before){
-  toast('已触发，云端抓取中…约 4 分钟，完成后自动刷新');
+  toast('已触发，云端抓取中…约 5-7 分钟，完成后自动刷新');
   const start = Date.now();
-  while(Date.now()-start < 7*60*1000){
+  while(Date.now()-start < 10*60*1000){
     await sleep(10000);
     try{
       const r = await fetch('latest.json?t='+Date.now(), {cache:'no-store'});
