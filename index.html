@@ -1,112 +1,145 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="机票监控">
 <title>机票监控 · 天津/北京 ⇄ 海口</title>
 <style>
   :root{
-    --bg:#0b1220; --card:#131c2e; --card2:#1a2540; --line:#243150;
-    --txt:#e8eefc; --sub:#93a0bd; --muted:#5f6b88;
-    --ok:#2ecc71; --warn:#f1c40f; --bad:#ff5a5a; --accent:#4f8cff;
+    --bg:#0b1020; --panel:#151d31; --panel2:#1d2740; --line:#2a3554;
+    --txt:#eef2ff; --sub:#a3b0cc; --muted:#6b7794;
+    --accent:#ffd233;        /* 最低价高亮：黄 */
+    --accent2:#4f8cff;       /* 主按钮 */
+    --ok:#2ecc71;
+    --tj:#4f8cff; --bj:#c084fc;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  html[data-theme="light"]{
+    --bg:#f2f5fa; --panel:#ffffff; --panel2:#f6f8fc; --line:#e3e8f2;
+    --txt:#172033; --sub:#55617a; --muted:#93a0b5;
+    --accent:#d98200; --accent2:#1a73e8; --ok:#16a34a;
+    --tj:#1a73e8; --bj:#8b3ff5;
+    --shadow:0 8px 24px rgba(24,39,75,.08);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
-    font-size:15px;line-height:1.45;}
-  .wrap{max-width:720px;margin:0 auto;padding:14px 12px 90px;}
-  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap}
-  header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.5px}
-  header .sub{font-size:12px;color:var(--muted)}
-  header .actions{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;
-    padding:9px 16px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+    font-size:15px;line-height:1.45;transition:background .2s,color .2s}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px 14px 92px}
+
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  header h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.3px}
+  header .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:10px;
+    padding:9px 14px;background:var(--accent2);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
   .btn.ok{background:var(--ok)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--sub)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--sub)}
   .btn:disabled{opacity:.55;cursor:default}
-  .note{font-size:12px;color:var(--sub);background:var(--card);border:1px solid var(--line);
-    border-radius:10px;padding:9px 12px;margin-bottom:14px;line-height:1.6}
-  h2{font-size:14px;color:var(--sub);margin:18px 0 8px;font-weight:600;letter-spacing:1px}
 
-  .cmp{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .cityhead{display:grid;grid-template-columns:1fr 1fr;background:var(--card2)}
-  .cityhead .c{text-align:center;padding:8px 6px;border-left:1px solid var(--line)}
-  .cityhead .c:first-child{border-left:0}
-  .cityhead .nm{font-size:14px;font-weight:800;letter-spacing:.5px}
-  .cityhead .th{font-size:10px;color:var(--muted);margin-top:2px}
-  .cmprow{padding:9px 9px;border-top:1px solid var(--line)}
-  .rowdate{font-size:12px;color:var(--sub);margin-bottom:6px}
-  .cells{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .cell{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
-  .cell .price{font-size:20px;font-weight:800;line-height:1.2}
-  .cell.win{border-color:rgba(46,204,113,.55)}
-  .cell.win .price{color:var(--ok)}
-  .cell .pl{display:flex;gap:8px;justify-content:center;margin-top:5px;flex-wrap:wrap}
-  .pv{font-size:11px;color:var(--sub);white-space:nowrap}
-  .pv.green{color:var(--ok);font-weight:700}
-  .pv.err{color:var(--muted)}
-  .cell .hit{font-size:10px;color:var(--ok);margin-top:3px}
-  .cell .sub2{font-size:10px;color:var(--muted);margin-top:4px}
+  .note{font-size:12px;color:var(--sub);background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:10px 12px;margin-bottom:14px;line-height:1.6}
 
-  .legend{font-size:11px;color:var(--muted);margin:8px 2px 0;line-height:1.6}
-  .legend i{font-style:normal;color:var(--ok);font-weight:700}
+  /* 两个独立板块：宽屏左右，手机上下 */
+  .panels{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  @media (min-width:760px){ .panels{grid-template-columns:1fr 1fr} }
 
-  details.det{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-  details.det summary{font-size:13px;color:var(--accent);cursor:pointer;outline:none}
-  .det-trip{font-size:13px;font-weight:700;margin:12px 0 6px;color:var(--txt)}
-  .det-day{font-size:12px;color:var(--sub);margin:5px 0;line-height:1.7}
-  .det-day b{color:var(--txt);font-weight:600}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);overflow:hidden}
+  .panel .phead{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 15px 11px;border-top:4px solid var(--city);background:var(--panel)}
+  .panel .phead .city{display:flex;align-items:center;gap:9px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--city);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--city) 22%, transparent)}
+  .phead .name{font-size:18px;font-weight:900;letter-spacing:.5px}
+  .phead .th{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .phead .hits{font-size:11px;color:var(--ok);font-weight:700;white-space:nowrap}
 
-  .load{text-align:center;padding:40px;color:var(--sub)}
-  .spinner{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-right:8px;vertical-align:middle}
+  .pbody{padding:4px 13px 13px}
+  .sec{margin-top:12px}
+  .sec-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;
+    letter-spacing:1.5px;color:var(--sub);margin:0 0 6px}
+  .sec-h::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--city)}
+
+  .drow{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 4px;border-bottom:1px dashed var(--line)}
+  .drow:last-child{border-bottom:0}
+  .drow .dname{font-size:14px;font-weight:700}
+  .chips{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+  .chip{font-size:11px;color:var(--sub);background:var(--panel2);border:1px solid var(--line);
+    border-radius:6px;padding:1px 7px;white-space:nowrap}
+  .chip.low{color:var(--accent);border-color:color-mix(in srgb, var(--accent) 55%, transparent);font-weight:800}
+  .chip.off{color:var(--muted)}
+  .dprice{font-size:22px;font-weight:900;color:var(--accent);white-space:nowrap;
+    display:flex;align-items:center;gap:6px}
+  .dprice .tag{font-size:10px;font-weight:800;color:#0b1020;background:var(--ok);
+    border-radius:5px;padding:1px 5px}
+  html[data-theme="light"] .dprice .tag{color:#fff}
+  .dprice.na{color:var(--muted);font-weight:700;font-size:18px}
+
+  .crow{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 4px;border-bottom:1px dashed var(--line)}
+  .crow:last-child{border-bottom:0}
+  .crow .ct{font-size:13px;font-weight:700}
+  .crow .cb{font-size:11px;color:var(--muted);margin-top:3px}
+
+  details.det{margin:8px 0 0;border-top:1px solid var(--line);padding-top:8px}
+  details.det summary{font-size:12px;color:var(--accent2);cursor:pointer;outline:none}
+  .det-day{font-size:12px;color:var(--sub);margin:6px 0;line-height:1.75;word-break:break-all}
+  .det-day b{color:var(--txt);font-weight:700}
+
+  .load{text-align:center;padding:44px;color:var(--sub)}
+  .spinner{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent2);
+    border-radius:50%;animation:spin .8s linear infinite;margin-right:8px;vertical-align:middle}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .banner{position:fixed;left:0;right:0;bottom:0;background:var(--card2);border-top:1px solid var(--line);
+
+  .banner{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);
     padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .banner .t{font-size:12px;color:var(--sub)}
-  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--card2);
+
+  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--panel);
     border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;color:var(--txt);
-    box-shadow:0 6px 24px rgba(0,0,0,.4);z-index:50;display:none;max-width:92%;text-align:center}
+    box-shadow:var(--shadow);z-index:50;display:none;max-width:92%;text-align:center}
   .toast.show{display:block}
   .toast.ok{border-color:var(--ok)}
-  .toast.bad{border-color:var(--bad)}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+  .toast.bad{border-color:#ff5a5a}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
   .modal[hidden]{display:none}
-  .modal-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
-  .modal-box h3{margin:0 0 8px;font-size:17px;color:var(--txt)}
-  .modal-box ol{margin:8px 0;padding-left:20px;color:var(--sub);font-size:13px;line-height:1.7}
-  .modal-box a{color:var(--accent)}
+  .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;
+    max-width:430px;width:100%;max-height:90vh;overflow:auto;color:var(--txt)}
+  .modal-box h3{margin:0 0 8px;font-size:17px}
+  .modal-box ol{margin:8px 0;padding-left:20px;color:var(--sub);font-size:13px;line-height:1.75}
+  .modal-box a{color:var(--accent2)}
+  .modal-box code{font-size:12px}
   .modal-box input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-    background:var(--bg);color:var(--txt);font-size:14px;margin:10px 0;box-sizing:border-box}
+    background:var(--panel2);color:var(--txt);font-size:14px;margin:10px 0}
   .modal-box .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
   .tip{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
   .linkrow{font-size:12px;margin-top:10px}
-  @media (min-width:560px){ body{font-size:16px} .wrap{padding:20px 20px 100px} }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>机票监控 · 只看直飞</h1>
+      <h1>机票监控 · 天津/北京 ⇄ 海口</h1>
       <div class="sub" id="trip">加载中…</div>
     </div>
     <div class="actions">
+      <button class="btn" id="theme">☀ 浅色</button>
       <button class="btn ok" id="grab">⚡ 立即抓取</button>
-      <button class="btn" id="refresh">↻ 刷新</button>
+      <button class="btn ghost" id="refresh">↻ 刷新</button>
     </div>
   </header>
   <div class="note" id="note"></div>
 
-  <div id="sections"><div class="load"><span class="spinner"></span>加载中…</div></div>
-
-  <div class="legend">绿色 = 同组最低价，左右对比一眼看出哪边出发更便宜。</div>
-
-  <div id="details"></div>
-  <div style="height:20px"></div>
+  <div class="panels" id="sections"><div class="load"><span class="spinner"></span>加载中…</div></div>
+  <div style="height:16px"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -134,20 +167,37 @@
 </div>
 
 <div class="banner">
-  <div class="t">数据每 30 分钟自动更新，命中条件微信推送<br><span id="updated" style="color:var(--muted)">—</span></div>
+  <div class="t" id="updated">数据每 30 分钟自动更新 · 命中条件微信推送</div>
   <button class="btn ghost" id="refresh2">↻</button>
 </div>
 
 <script>
 const $ = s => document.querySelector(s);
 const PLAT = {tongcheng:'同程', qunar:'去哪儿'};
+const CITY_COLOR = {tj:'var(--tj)', bj:'var(--bj)'};
 const DISPATCH_API = 'https://api.github.com/repos/JaydenChou/flightwatch/actions/workflows/monitor.yml/dispatches';
 const TOKEN_KEY = 'fw_gh_token';
+const THEME_KEY = 'fw_theme';
 const ORDER = ['tj','bj'];
 
 function getToken(){ try{ return localStorage.getItem(TOKEN_KEY)||''; }catch(e){ return ''; } }
 function setToken(t){ try{ localStorage.setItem(TOKEN_KEY,t); }catch(e){} }
 function clearToken(){ try{ localStorage.removeItem(TOKEN_KEY); }catch(e){} }
+
+/* 主题切换 */
+function applyTheme(mode){
+  document.documentElement.setAttribute('data-theme', mode==='light'?'light':'dark');
+  const meta = document.querySelector('meta[name=theme-color]');
+  if(meta) meta.setAttribute('content', mode==='light'?'#f2f5fa':'#0b1020');
+  const btn = $('#theme');
+  if(btn) btn.textContent = mode==='light' ? '☾ 深色' : '☀ 浅色';
+  try{ localStorage.setItem(THEME_KEY, mode); }catch(e){}
+}
+function initTheme(){
+  let m='dark';
+  try{ m = localStorage.getItem(THEME_KEY) || 'dark'; }catch(e){}
+  applyTheme(m);
+}
 
 function toast(msg, kind, ms){
   const el=$('#toast'); el.textContent=msg; el.className='toast show'+(kind?' '+kind:'');
@@ -172,144 +222,115 @@ function orderedTrips(d){
   (d.trips||[]).forEach(t=>{ map[t.id]=t; });
   const list = [];
   ORDER.forEach(id=>{ if(map[id]) list.push(map[id]); });
-  (d.trips||[]).forEach(t=>{ if(list.indexOf(t)<0) list.push(t); });
+  (d.trips||[]).forEach(t=>{ if(list.indexOf(t.id)<0) list.push(t); });
   return list;
 }
 
-/* 单个城市在某个日期的卡片内容 */
-function cellHtml(trip, dayData, dir){
-  const th = trip.thresholds||{};
-  const data = dayData||{};
-  const best = (data.best==null)?null:data.best;
-  const platforms = data.platforms||{};
-  const parts = [];
-  ['tongcheng','qunar'].forEach(pid=>{
-    const pf = platforms[pid]||{};
-    if(pf.direct_min!=null){
-      const g = (best!=null && pf.direct_min===best) ? ' green' : '';
-      parts.push(`<span class="pv${g}">${PLAT[pid]} ${money(pf.direct_min)}</span>`);
-    } else if(pf.error){
-      parts.push(`<span class="pv err">${PLAT[pid]} 失败</span>`);
-    } else {
-      parts.push(`<span class="pv err">${PLAT[pid]} 无直飞</span>`);
-    }
-  });
+/* 单日一行：左日期+平台价，右大号最低价（黄色） */
+function dayRow(day, data, dir, th){
+  const dd = data||{};
+  const best = (dd.best==null)?null:dd.best;
+  const pfs = dd.platforms||{};
   const goal = dir==='outbound' ? th.outbound : th.return;
   const hit = (best!=null && goal!=null && best < goal);
-  return `<div class="price">${money(best)}</div>
-    <div class="pl">${parts.join('')}</div>
-    ${hit?'<div class="hit">✓ 达标</div>':''}`;
+  let chips='';
+  ['tongcheng','qunar'].forEach(pid=>{
+    const pf = pfs[pid]||{};
+    if(pf.direct_min!=null){
+      const low = (best!=null && pf.direct_min===best);
+      chips += `<span class="chip${low?' low':''}">${PLAT[pid]} ${Math.round(pf.direct_min)}</span>`;
+    } else if(pf.error){
+      chips += `<span class="chip off">${PLAT[pid]} 失败</span>`;
+    } else {
+      chips += `<span class="chip off">${PLAT[pid]} 无直飞</span>`;
+    }
+  });
+  const priceHtml = best==null
+    ? '<div class="dprice na">—</div>'
+    : `<div class="dprice">${money(best)}${hit?'<span class="tag">达标</span>':''}</div>`;
+  return `<div class="drow">
+    <div><div class="dname">${dayLabel(day)}</div><div class="chips">${chips}</div></div>
+    ${priceHtml}
+  </div>`;
 }
 
-/* 一天两个城市左右对比 */
-function cmpRow(day, trips, dir){
-  const cells = trips.map(t=>{
-    const dd = ((t.prices||{})[dir]||{})[day]||{};
-    return {trip:t, best: dd.best==null?null:dd.best, html: cellHtml(t, dd, dir)};
-  });
-  const vals = cells.map(c=>c.best).filter(v=>v!=null);
-  const minV = vals.length ? Math.min.apply(null, vals) : null;
-  let inner = '';
-  cells.forEach(c=>{
-    const win = (c.best!=null && minV!=null && c.best===minV);
-    inner += `<div class="cell${win?' win':''}">${c.html}</div>`;
-  });
-  return `<div class="cmprow"><div class="rowdate">${dayLabel(day)}</div>
-    <div class="cells">${inner}</div></div>`;
+function comboRow(c, dirLabel, th){
+  const hit = (th.combo!=null && c.total < th.combo);
+  return `<div class="crow">
+    <div><div class="ct">${dirLabel}</div>
+      <div class="cb">去 ${money(c.outbound_price)} + 返 ${money(c.return_price)}</div></div>
+    <div class="dprice">${money(c.total)}${hit?'<span class="tag">达标</span>':''}</div>
+  </div>`;
 }
 
-/* 往返组合：同一天期组合左右对比 */
-function comboRows(trips){
-  const keys = [];
-  const map = {};   /* key -> {tripId: combo} */
-  trips.forEach(t=>{
-    (t.combos||[]).forEach(c=>{
-      const k = c.outbound+'|'+c.return;
-      if(!map[k]){ map[k]={}; keys.push(k); }
-      map[k][t.id]=c;
-    });
-  });
-  if(!keys.length) return '<div style="padding:14px;text-align:center;color:var(--muted)">暂无组合数据</div>';
-  const sorted = keys.slice().sort((a,b)=>{
-    const ta = trips.map(t=>(map[a][t.id]||{}).total).filter(v=>v!=null);
-    const tb = trips.map(t=>(map[b][t.id]||{}).total).filter(v=>v!=null);
-    return (Math.min.apply(null,ta)||1e9) - (Math.min.apply(null,tb)||1e9);
-  });
-  let rows = '';
-  sorted.forEach(k=>{
-    const combo = map[k];
-    const totals = trips.map(t=>(combo[t.id]||{}).total).filter(v=>v!=null);
-    const minV = totals.length ? Math.min.apply(null, totals) : null;
-    let inner = '';
-    trips.forEach(t=>{
-      const c = combo[t.id];
-      if(!c){ inner += '<div class="cell"><div class="price">—</div><div class="sub2">无数据</div></div>'; return; }
-      const win = (minV!=null && c.total===minV);
-      const goal = (t.thresholds||{}).combo;
-      const hit = (goal!=null && c.total < goal);
-      inner += `<div class="cell${win?' win':''}">
-        <div class="price">${money(c.total)}</div>
-        <div class="sub2">去 ${money(c.outbound_price)} · 返 ${money(c.return_price)}</div>
-        ${hit?'<div class="hit">✓ 达标</div>':''}
-      </div>`;
-    });
-    const parts = k.split('|');
-    rows += `<div class="cmprow"><div class="rowdate">${dayLabel(parts[0])} 去 + ${dayLabel(parts[1])} 返</div>
-      <div class="cells">${inner}</div></div>`;
-  });
-  return rows;
-}
-
-function cityHead(trips){
-  let h = '';
-  trips.forEach(t=>{
-    const th = t.thresholds||{};
-    h += `<div class="c"><div class="nm">${t.label||''}</div>
-      <div class="th">往返&lt;${th.combo} · 去&lt;${th.outbound} · 返&lt;${th.return}</div></div>`;
-  });
-  return `<div class="cityhead">${h}</div>`;
-}
-
-function detailsHtml(trips){
-  if(!trips.length) return '';
-  let h = '<details class="det"><summary>展开直飞航班明细（同程 / 去哪儿）</summary>';
-  trips.forEach(t=>{
-    h += `<div class="det-trip">${t.label||''}</div>`;
-    ['outbound','return'].forEach(dir=>{
-      const dn = dir==='outbound' ? '去程' : '返程';
-      const dates = ((t.routes||{})[dir]||{}).dates || [];
-      dates.forEach(day=>{
-        const dd = ((t.prices||{})[dir]||{})[day]||{};
-        const fs = [];
-        ['tongcheng','qunar'].forEach(pid=>{
-          const pf = ((dd.platforms||{})[pid])||{};
-          (pf.direct_flights||[]).forEach(f=>{
-            const k = (f.flight_no||'')+'|'+(f.dep||'')+'|'+Math.round(f.price);
-            if(!fs.some(x=>x.k===k)) fs.push({k:k, f:f});
-          });
+function detailsBlock(t){
+  let h = '<details class="det"><summary>展开直飞航班明细</summary>';
+  ['outbound','return'].forEach(dir=>{
+    const dn = dir==='outbound' ? '去程' : '返程';
+    const dates = ((t.routes||{})[dir]||{}).dates || [];
+    dates.forEach(day=>{
+      const dd = ((t.prices||{})[dir]||{})[day]||{};
+      const fs = [];
+      ['tongcheng','qunar'].forEach(pid=>{
+        const pf = ((dd.platforms||{})[pid])||{};
+        (pf.direct_flights||[]).forEach(f=>{
+          const k = (f.flight_no||'')+'|'+(f.dep||'')+'|'+Math.round(f.price);
+          if(!fs.some(x=>x.k===k)) fs.push({k:k, f:f});
         });
-        fs.sort((a,b)=>a.f.price-b.f.price);
-        const txt = fs.length
-          ? fs.slice(0,6).map(x=>`${x.f.flight_no||'?'} ${x.f.dep||''}-${x.f.arr||''} ${money(x.f.price)}`).join(' ｜ ')
-          : '无直飞数据';
-        h += `<div class="det-day"><b>${dn} ${dayLabel(day)}：</b>${txt}</div>`;
       });
+      fs.sort((a,b)=>a.f.price-b.f.price);
+      const txt = fs.length
+        ? fs.slice(0,6).map(x=>`${x.f.flight_no||'?'} ${x.f.dep||''}-${x.f.arr||''} ${money(x.f.price)}`).join(' ｜ ')
+        : '无直飞数据';
+      h += `<div class="det-day"><b>${dn} ${dayLabel(day)}：</b>${txt}</div>`;
     });
   });
   return h + '</details>';
 }
 
-function setCityColumns(n){
-  const cols = Math.max(n,1);
-  document.querySelectorAll('.cityhead, .cells').forEach(el=>{
-    el.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+/* 单个独立板块：一个城市一条完整线路 */
+function tripPanel(t){
+  const th = t.thresholds||{};
+  const r = t.routes||{};
+  const o = r.outbound||{}, b = r.return||{};
+  const color = CITY_COLOR[t.id] || 'var(--tj)';
+  const outPrices = (t.prices||{}).outbound||{};
+  const retPrices = (t.prices||{}).return||{};
+  const hits = (t.hits||[]).length;
+
+  let outRows = '';
+  (o.dates||Object.keys(outPrices)).forEach(day=>{ outRows += dayRow(day, outPrices[day], 'outbound', th); });
+  let retRows = '';
+  (b.dates||Object.keys(retPrices)).forEach(day=>{ retRows += dayRow(day, retPrices[day], 'return', th); });
+  let comboRows = '';
+  (t.combos||[]).forEach(c=>{
+    comboRows += comboRow(c, `${dayLabel(c.outbound)} → ${dayLabel(c.return)}`, th);
   });
+  if(!comboRows) comboRows = '<div class="det-day">暂无组合数据</div>';
+
+  return `<section class="panel" style="--city:${color}">
+    <div class="phead">
+      <div class="city">
+        <span class="dot"></span>
+        <div>
+          <div class="name">${t.label||''}</div>
+          <div class="th">提醒：往返 &lt; ${th.combo} · 去程 &lt; ${th.outbound} · 返程 &lt; ${th.return}</div>
+        </div>
+      </div>
+      ${hits?'<div class="hits">✓ 命中 '+hits+'</div>':''}
+    </div>
+    <div class="pbody">
+      <div class="sec"><div class="sec-h">去程 · ${o.from_name||''} → ${o.to_name||''}</div>${outRows}</div>
+      <div class="sec"><div class="sec-h">返程 · ${b.from_name||''} → ${b.to_name||''}</div>${retRows}</div>
+      <div class="sec"><div class="sec-h">往返组合（直飞最低相加）</div>${comboRows}</div>
+      ${detailsBlock(t)}
+    </div>
+  </section>`;
 }
 
 let CURRENT_UPDATED = '';
 async function load(){
   $('#sections').innerHTML = '<div class="load"><span class="spinner"></span>加载中…</div>';
-  $('#details').innerHTML = '';
   try{
     const r = await fetch('latest.json?t='+Date.now(), {cache:'no-store'});
     if(!r.ok) throw new Error('HTTP '+r.status);
@@ -322,28 +343,19 @@ async function load(){
     const hits = d.hits || [];
     $('#updated').textContent = '更新于 '+fmtTime(d.updated_at) + (hits.length ? ` · 命中 ${hits.length} 项` : ' · 暂无命中');
 
+    /* 把命中项挂到对应板块上 */
+    const byTrip = {};
+    hits.forEach(h=>{ if(h.trip){ (byTrip[h.trip] = byTrip[h.trip]||[]).push(h); } });
+
     const trips = orderedTrips(d);
-    if(!trips.length){ $('#sections').innerHTML = '<div class="card" style="color:var(--muted)">暂无数据</div>'; return; }
-
-    const outDates = ((trips[0].routes||{}).outbound||{}).dates || [];
-    const retDates = ((trips[0].routes||{}).return||{}).dates || [];
-
-    let html = '';
-    html += `<h2>去程 · 天津 / 北京 → 海口</h2><div class="cmp">${cityHead(trips)}`;
-    outDates.forEach(day=>{ html += cmpRow(day, trips, 'outbound'); });
-    html += '</div>';
-
-    html += `<h2>返程 · 海口 → 天津 / 北京</h2><div class="cmp">${cityHead(trips)}`;
-    retDates.forEach(day=>{ html += cmpRow(day, trips, 'return'); });
-    html += '</div>';
-
-    html += `<h2>往返组合（直飞最低价相加）</h2><div class="cmp">${cityHead(trips)}${comboRows(trips)}</div>`;
-
-    $('#sections').innerHTML = html;
-    setCityColumns(trips.length);
-    $('#details').innerHTML = detailsHtml(trips);
+    if(!trips.length){ $('#sections').innerHTML = '<div class="load">暂无数据</div>'; return; }
+    $('#sections').innerHTML = trips.map(t=>{
+      const tt = Object.assign({}, t);
+      tt.hits = byTrip[t.id] || [];
+      return tripPanel(tt);
+    }).join('');
   }catch(e){
-    $('#sections').innerHTML = `<div class="card" style="color:var(--bad)">加载失败：${e.message}<br><span style="color:var(--muted);font-size:12px">请检查网络，或稍后点刷新</span></div>`;
+    $('#sections').innerHTML = `<div class="panel" style="padding:16px;color:#ff5a5a">加载失败：${e.message}<br><span style="color:var(--muted);font-size:12px">请检查网络，或稍后点刷新</span></div>`;
   }
 }
 
@@ -405,6 +417,11 @@ async function triggerGrab(){
   }
 }
 
+initTheme();
+$('#theme').onclick = ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur==='light' ? 'dark' : 'light');
+};
 $('#refresh').onclick = load;
 $('#refresh2').onclick = load;
 $('#grab').onclick = triggerGrab;
