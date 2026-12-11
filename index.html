@@ -67,10 +67,17 @@
   .pbody{padding:10px 11px 13px}
   /* 三个分组：各成一块，胶囊标题强反差 */
   .sec{margin-top:11px;background:var(--panel2);border:1px solid var(--line);
-    border-radius:13px;padding:9px 10px 6px}
+    border-left:3px solid var(--sec);border-radius:13px;padding:9px 10px 6px}
   .sec:first-child{margin-top:2px}
+  /* 三个分组各用一套颜色：去程蓝 / 返程青绿 / 组合橙 */
+  .sec.out{--sec:#4f8cff;--sec-soft:rgba(79,140,255,.20)}
+  .sec.ret{--sec:#2ec4a6;--sec-soft:rgba(46,196,166,.20)}
+  .sec.cmb{--sec:#ff9f43;--sec-soft:rgba(255,159,67,.20)}
+  html[data-theme="light"] .sec.out{--sec:#1a73e8;--sec-soft:rgba(26,115,232,.12)}
+  html[data-theme="light"] .sec.ret{--sec:#0d9f84;--sec-soft:rgba(13,159,132,.13)}
+  html[data-theme="light"] .sec.cmb{--sec:#d97706;--sec-soft:rgba(217,119,6,.13)}
   .sec-h{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;
-    letter-spacing:1px;color:var(--city);background:var(--city-soft);
+    letter-spacing:1px;color:var(--sec);background:var(--sec-soft);
     border-radius:999px;padding:4px 13px;margin:0 0 8px}
 
   .drow{display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -326,9 +333,9 @@ function tripPanel(t){
       ${hits?'<div class="hits">✓ 命中 '+hits+'</div>':''}
     </div>
     <div class="pbody">
-      <div class="sec"><div class="sec-h">去程 · ${o.from_name||''} → ${o.to_name||''}</div>${outRows}</div>
-      <div class="sec"><div class="sec-h">返程 · ${b.from_name||''} → ${b.to_name||''}</div>${retRows}</div>
-      <div class="sec"><div class="sec-h">往返组合（直飞最低相加）</div>${comboRows}</div>
+      <div class="sec out"><div class="sec-h">去程 · ${o.from_name||''} → ${o.to_name||''}</div>${outRows}</div>
+      <div class="sec ret"><div class="sec-h">返程 · ${b.from_name||''} → ${b.to_name||''}</div>${retRows}</div>
+      <div class="sec cmb"><div class="sec-h">往返组合（直飞最低相加）</div>${comboRows}</div>
       ${detailsBlock(t)}
     </div>
   </section>`;
