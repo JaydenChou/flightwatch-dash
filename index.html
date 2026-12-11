@@ -2,188 +2,176 @@
 <html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="机票监控">
 <title>机票监控 · 天津/北京 ⇄ 海口</title>
 <style>
   :root{
-    --bg:#0b1020; --panel:#151d31; --panel2:#1d2740; --line:#2a3554;
-    --txt:#eef2ff; --sub:#a3b0cc; --muted:#6b7794;
-    --accent:#ffd233;        /* 最低价高亮：黄 */
-    --accent2:#4f8cff;       /* 主按钮 */
-    --ok:#2ecc71;
-    --tj:#4f8cff; --bj:#c084fc;
-    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --bg:#0b0f14; --surface:#111823; --surface-2:#0e141d; --rule:#1e2836;
+    --ink:#e9eff8; --muted:#8b97a8; --dim:#5a6779;
+    --gold:#f5b83d; --gold-soft:rgba(245,184,61,.10);
+    --blue:#6e9bff; --blue-soft:rgba(110,155,255,.10);
+    --violet:#b4a0ff; --violet-soft:rgba(180,160,255,.10);
+    --teal:#5fd6c4; --teal-soft:rgba(95,214,196,.10);
+    --ok:#3ddc97; --ok-soft:rgba(61,220,151,.12);
+    --r-lg:16px; --r-md:10px; --r-sm:7px;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 12px 32px rgba(0,0,0,.35);
   }
   html[data-theme="light"]{
-    --bg:#f2f5fa; --panel:#ffffff; --panel2:#f6f8fc; --line:#e3e8f2;
-    --txt:#172033; --sub:#55617a; --muted:#93a0b5;
-    --accent:#d98200; --accent2:#1a73e8; --ok:#16a34a;
-    --tj:#1a73e8; --bj:#8b3ff5;
-    --shadow:0 8px 24px rgba(24,39,75,.08);
+    --bg:#f3f5f9; --surface:#ffffff; --surface-2:#f8fafc; --rule:#e6ebf3;
+    --ink:#101827; --muted:#5c6b80; --dim:#96a3b5;
+    --gold:#b45309; --gold-soft:rgba(180,83,9,.07);
+    --blue:#2563eb; --blue-soft:rgba(37,99,235,.07);
+    --violet:#6d28d9; --violet-soft:rgba(109,40,217,.07);
+    --teal:#0f766e; --teal-soft:rgba(15,118,110,.07);
+    --ok:#047857; --ok-soft:rgba(4,120,87,.08);
+    --shadow:0 1px 2px rgba(16,24,39,.04), 0 8px 24px rgba(16,24,39,.06);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
-    font-size:15px;line-height:1.45;transition:background .2s,color .2s}
-  .wrap{max-width:1040px;margin:0 auto;padding:16px 14px 92px}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1020px;margin:0 auto;padding:22px 16px 48px}
 
-  header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-  header h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.3px}
-  header .sub{font-size:12px;color:var(--muted);margin-top:3px}
-  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:10px;
-    padding:9px 14px;background:var(--accent2);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
-  .btn.ok{background:var(--ok)}
-  .btn.ghost{background:transparent;border-color:var(--line);color:var(--sub)}
-  .btn:disabled{opacity:.55;cursor:default}
+  /* ---------- 顶栏 ---------- */
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+  h1{margin:6px 0 0;font-size:21px;font-weight:700;letter-spacing:-.01em}
+  .meta{margin-top:6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tools{display:flex;gap:8px;align-items:center;flex-shrink:0}
+  .btn{border:1px solid var(--rule);background:transparent;color:var(--muted);
+    border-radius:var(--r-md);padding:8px 13px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;
+    transition:border-color .15s,color .15s,background .15s}
+  .btn:hover{color:var(--ink);border-color:var(--dim)}
+  .btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1206}
+  html[data-theme="light"] .btn.primary{color:#fff;background:var(--gold);border-color:var(--gold)}
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn:disabled{opacity:.5;cursor:default}
 
-  .note{font-size:12px;color:var(--sub);background:var(--panel);border:1px solid var(--line);
-    border-radius:12px;padding:10px 12px;margin-bottom:14px;line-height:1.6}
+  /* ---------- 面板 ---------- */
+  .panels{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+  @media (min-width:780px){.panels{grid-template-columns:1fr 1fr}}
 
-  /* 两个独立板块：宽屏左右，手机上下 */
-  .panels{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-  @media (min-width:760px){ .panels{grid-template-columns:1fr 1fr} }
-
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  .panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);
     box-shadow:var(--shadow);overflow:hidden}
-  /* 每条线路的专属色（含浅色主题） */
-  .panel.tj{--city:#4f8cff;--city-soft:rgba(79,140,255,.18)}
-  .panel.bj{--city:#c084fc;--city-soft:rgba(192,132,252,.18)}
-  html[data-theme="light"] .panel.tj{--city:#1a73e8;--city-soft:rgba(26,115,232,.11)}
-  html[data-theme="light"] .panel.bj{--city:#8b3ff5;--city-soft:rgba(139,63,245,.11)}
-  .panel .phead{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:13px 15px 11px;border-top:4px solid var(--city);background:var(--panel)}
-  .panel .phead .city{display:flex;align-items:center;gap:9px}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--city);
-    box-shadow:0 0 0 4px var(--city-soft)}
-  .phead .name{font-size:18px;font-weight:900;letter-spacing:.5px}
-  .phead .th{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
-  .phead .hits{font-size:11px;color:var(--ok);font-weight:700;white-space:nowrap}
+  .phead{padding:18px 18px 14px;border-bottom:1px solid var(--rule)}
+  .phead .row1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .phead .city{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .phead .code{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--dim);
+    font-variant-numeric:tabular-nums}
+  .phead .goal{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.6}
+  .phead .goal b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 
-  .pbody{padding:10px 11px 13px}
-  /* 三个分组：各成一块，胶囊标题强反差 */
-  .sec{margin-top:11px;background:var(--panel2);border:1px solid var(--line);
-    border-left:3px solid var(--sec);border-radius:13px;padding:9px 10px 6px}
-  .sec:first-child{margin-top:2px}
-  /* 三个分组各用一套颜色：去程蓝 / 返程青绿 / 组合橙 */
-  .sec.out{--sec:#4f8cff;--sec-soft:rgba(79,140,255,.20)}
-  .sec.ret{--sec:#2ec4a6;--sec-soft:rgba(46,196,166,.20)}
-  .sec.cmb{--sec:#ff9f43;--sec-soft:rgba(255,159,67,.20)}
-  html[data-theme="light"] .sec.out{--sec:#1a73e8;--sec-soft:rgba(26,115,232,.12)}
-  html[data-theme="light"] .sec.ret{--sec:#0d9f84;--sec-soft:rgba(13,159,132,.13)}
-  html[data-theme="light"] .sec.cmb{--sec:#d97706;--sec-soft:rgba(217,119,6,.13)}
-  .sec-h{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;
-    letter-spacing:1px;color:var(--sec);background:var(--sec-soft);
-    border-radius:999px;padding:4px 13px;margin:0 0 8px}
+  .pbody{padding:6px 18px 16px}
+  .sec{padding:14px 0 4px}
+  .sec + .sec{border-top:1px solid var(--rule)}
+  .sec-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+    letter-spacing:.1em;border-radius:var(--r-sm);padding:4px 10px;margin-bottom:4px}
+  .sec-label.out{color:var(--blue);background:var(--blue-soft)}
+  .sec-label.ret{color:var(--violet);background:var(--violet-soft)}
+  .sec-label.cmb{color:var(--teal);background:var(--teal-soft)}
 
-  .drow{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:9px 4px;border-bottom:1px dashed var(--line)}
-  .drow:last-child{border-bottom:0}
-  .drow .dname{font-size:14px;font-weight:700}
-  .chips{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
-  .chip{font-size:11px;color:var(--sub);background:var(--panel2);border:1px solid var(--line);
-    border-radius:6px;padding:1px 7px;white-space:nowrap}
-  .chip.low{color:var(--accent);border-color:var(--accent);font-weight:800}
-  .chip.off{color:var(--muted)}
-  .dprice{font-size:22px;font-weight:900;color:var(--accent);white-space:nowrap;
-    display:flex;align-items:center;gap:6px}
-  .dprice .tag{font-size:10px;font-weight:800;color:#0b1020;background:var(--ok);
-    border-radius:5px;padding:1px 5px}
-  html[data-theme="light"] .dprice .tag{color:#fff}
-  .dprice.na{color:var(--muted);font-weight:700;font-size:18px}
+  /* ---------- 价格行 ---------- */
+  .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+    padding:11px 0;border-bottom:1px solid var(--rule)}
+  .row:last-child{border-bottom:0}
+  .r-date{font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .r-date span{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+  .r-src{margin-top:5px;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--dim);
+    font-variant-numeric:tabular-nums}
+  .r-src .err{color:var(--dim);opacity:.7}
+  .r-price{font-size:23px;font-weight:700;letter-spacing:-.03em;color:var(--gold);
+    font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1;text-align:right}
+  .r-price .cur{font-size:14px;font-weight:600;margin-right:1px;opacity:.85}
+  .r-price.na{color:var(--dim);font-size:18px;font-weight:600}
+  .tag{display:inline-block;vertical-align:middle;margin-left:6px;font-size:10px;font-weight:700;
+    letter-spacing:.04em;color:var(--ok);background:var(--ok-soft);border-radius:4px;padding:2px 5px}
 
-  .crow{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:9px 4px;border-bottom:1px dashed var(--line)}
-  .crow:last-child{border-bottom:0}
-  .crow .ct{font-size:13px;font-weight:700}
-  .crow .cb{font-size:11px;color:var(--muted);margin-top:3px}
+  /* ---------- 明细 ---------- */
+  details{border-top:1px solid var(--rule);margin-top:2px}
+  details summary{list-style:none;cursor:pointer;padding:12px 0 4px;font-size:12px;color:var(--muted)}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"  ›";color:var(--dim)}
+  details[open] summary::after{content:"  ⌄"}
+  .det-day{font-size:12px;color:var(--muted);padding:4px 0;line-height:1.8}
+  .det-day b{color:var(--ink);font-weight:600}
+  .det-day em{font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
 
-  details.det{margin:8px 0 0;border-top:1px solid var(--line);padding-top:8px}
-  details.det summary{font-size:12px;color:var(--accent2);cursor:pointer;outline:none}
-  .det-day{font-size:12px;color:var(--sub);margin:6px 0;line-height:1.75;word-break:break-all}
-  .det-day b{color:var(--txt);font-weight:700}
-
-  .load{text-align:center;padding:44px;color:var(--sub)}
-  .spinner{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent2);
-    border-radius:50%;animation:spin .8s linear infinite;margin-right:8px;vertical-align:middle}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-  .banner{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);
-    padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .banner .t{font-size:12px;color:var(--sub)}
-
-  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--panel);
-    border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;color:var(--txt);
-    box-shadow:var(--shadow);z-index:50;display:none;max-width:92%;text-align:center}
+  /* ---------- 状态 ---------- */
+  .load{grid-column:1/-1;text-align:center;padding:56px 0;color:var(--muted);font-size:13px}
+  .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;
+    margin-right:6px;vertical-align:middle;animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:50;
+    background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);
+    padding:9px 16px;font-size:13px;color:var(--ink);box-shadow:var(--shadow);
+    display:none;max-width:90%;text-align:center}
   .toast.show{display:block}
-  .toast.ok{border-color:var(--ok)}
-  .toast.bad{border-color:#ff5a5a}
 
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+  /* ---------- 授权弹窗 ---------- */
+  .modal{position:fixed;inset:0;background:rgba(8,12,18,.62);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
   .modal[hidden]{display:none}
-  .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;
-    max-width:430px;width:100%;max-height:90vh;overflow:auto;color:var(--txt)}
-  .modal-box h3{margin:0 0 8px;font-size:17px}
-  .modal-box ol{margin:8px 0;padding-left:20px;color:var(--sub);font-size:13px;line-height:1.75}
-  .modal-box a{color:var(--accent2)}
-  .modal-box code{font-size:12px}
-  .modal-box input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-    background:var(--panel2);color:var(--txt);font-size:14px;margin:10px 0}
-  .modal-box .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-  .tip{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
-  .linkrow{font-size:12px;margin-top:10px}
+  .sheet{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);
+    padding:20px;max-width:430px;width:100%;max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
+  .sheet h3{margin:0 0 6px;font-size:16px;font-weight:700}
+  .sheet p{font-size:13px;color:var(--muted);line-height:1.7;margin:6px 0}
+  .sheet ol{margin:8px 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.8}
+  .sheet a{color:var(--blue)}
+  .sheet input{width:100%;margin:10px 0;padding:10px 12px;border-radius:var(--r-md);
+    border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);font-size:13px;font-family:inherit}
+  .sheet .acts{display:flex;gap:8px;margin-top:4px}
+  .sheet .fine{font-size:11px;color:var(--dim);margin-top:10px;line-height:1.7}
+  .linkish{background:none;border:0;padding:0;color:var(--muted);font-size:12px;
+    font-family:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <div class="top">
     <div>
-      <h1>机票监控 · 天津/北京 ⇄ 海口</h1>
-      <div class="sub" id="trip">加载中…</div>
+      <div class="eyebrow">Flight Watch</div>
+      <h1>天津 / 北京 ⇄ 海口</h1>
+      <div class="meta" id="meta">加载中…</div>
     </div>
-    <div class="actions">
-      <button class="btn" id="theme">☀ 浅色</button>
-      <button class="btn ok" id="grab">⚡ 立即抓取</button>
-      <button class="btn ghost" id="refresh">↻ 刷新</button>
+    <div class="tools">
+      <button class="btn" id="themeBtn">浅色</button>
+      <button class="btn primary" id="grabBtn">立即抓取</button>
+      <button class="btn" id="refreshBtn">刷新</button>
     </div>
-  </header>
-  <div class="note" id="note"></div>
+  </div>
 
-  <div class="panels" id="sections"><div class="load"><span class="spinner"></span>加载中…</div></div>
-  <div style="height:16px"></div>
+  <div class="panels" id="panels"><div class="load"><span class="dot"></span>加载中…</div></div>
+  <div id="details" style="margin-top:14px"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="tokenModal" hidden>
-  <div class="modal-box">
-    <h3>⚡ 一键抓取 · 首次授权</h3>
-    <div style="font-size:13px;color:var(--sub)">点「立即抓取」会让云端立刻重抓一次所有平台票价。需要一个 GitHub 授权令牌（只存你这台手机里，不会上传，公开页面里没有）。</div>
+  <div class="sheet">
+    <h3>一键抓取 · 首次授权</h3>
+    <p>点「立即抓取」会让云端立刻重抓一次各平台票价，需要 GitHub 授权令牌。令牌只存在你这台手机的浏览器里，不会上传。</p>
     <ol>
-      <li>打开 <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">GitHub 令牌页</a>，点「Generate new token」</li>
-      <li>Expiration 随便选（建议 90 天）；Repository access 选「Only select repositories」→ 勾选 <b>JaydenChou/flightwatch</b></li>
-      <li>Permissions → Repository permissions → 找到 <b>Actions</b>，Access 设为 <b>Read and write</b></li>
-      <li>拉到底点「Generate token」，复制 <code>github_pat_...</code> 那串</li>
-      <li>粘贴到下面输入框，点保存</li>
+      <li>打开 <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">GitHub 令牌页</a>，点 Generate new token</li>
+      <li>Repository access 选 Only select repositories → 勾选 <b>JaydenChou/flightwatch</b></li>
+      <li>Repository permissions → <b>Actions</b> 设为 Read and write</li>
+      <li>生成后复制 github_pat_ 开头的那串</li>
+      <li>粘贴到下面，保存</li>
     </ol>
-    <input id="tokenInput" type="text" placeholder="粘贴令牌 github_pat_... 或 gho_..." autocomplete="off" spellcheck="false">
-    <div class="row2">
-      <button class="btn ok" id="saveToken">保存并抓取</button>
-      <button class="btn ghost" id="cancelToken">取消</button>
+    <input id="tokenInput" type="text" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+    <div class="acts">
+      <button class="btn primary" id="saveToken">保存并抓取</button>
+      <button class="btn" id="cancelToken">取消</button>
     </div>
-    <div class="linkrow">不想配置？<a href="https://github.com/JaydenChou/flightwatch/actions/workflows/monitor.yml" target="_blank" rel="noopener">去 GitHub 手动点 Run workflow</a></div>
-    <div class="linkrow"><a href="javascript:void(0)" id="clearToken">清除已保存的授权</a></div>
-    <p class="tip">令牌仅保存在本机浏览器 localStorage，不会上传到任何服务器；随时可到 GitHub 令牌页删除作废。</p>
+    <p class="fine">
+      不想配置？<a href="https://github.com/JaydenChou/flightwatch/actions/workflows/monitor.yml" target="_blank" rel="noopener">去 GitHub 手动运行</a><br>
+      <button class="linkish" id="clearToken">清除已保存的授权</button>
+    </p>
   </div>
-</div>
-
-<div class="banner">
-  <div class="t" id="updated">数据每 30 分钟自动更新 · 命中条件微信推送</div>
-  <button class="btn ghost" id="refresh2">↻</button>
 </div>
 
 <script>
@@ -195,41 +183,41 @@ const THEME_KEY = 'fw_theme';
 const ORDER = ['tj','bj'];
 
 function getToken(){ try{ return localStorage.getItem(TOKEN_KEY)||''; }catch(e){ return ''; } }
-function setToken(t){ try{ localStorage.setItem(TOKEN_KEY,t); }catch(e){} }
-function clearToken(){ try{ localStorage.removeItem(TOKEN_KEY); }catch(e){} }
+function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function drop(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-/* 主题切换 */
 function applyTheme(mode){
-  document.documentElement.setAttribute('data-theme', mode==='light'?'light':'dark');
+  const light = mode === 'light';
+  document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
   const meta = document.querySelector('meta[name=theme-color]');
-  if(meta) meta.setAttribute('content', mode==='light'?'#f2f5fa':'#0b1020');
-  const btn = $('#theme');
-  if(btn) btn.textContent = mode==='light' ? '☾ 深色' : '☀ 浅色';
-  try{ localStorage.setItem(THEME_KEY, mode); }catch(e){}
+  if(meta) meta.setAttribute('content', light ? '#f3f5f9' : '#0b0f14');
+  $('#themeBtn').textContent = light ? '深色' : '浅色';
+  store(THEME_KEY, light ? 'light' : 'dark');
 }
-function initTheme(){
-  let m='dark';
-  try{ m = localStorage.getItem(THEME_KEY) || 'dark'; }catch(e){}
-  applyTheme(m);
-}
+applyTheme((function(){ try{ return localStorage.getItem(THEME_KEY) || 'dark'; }catch(e){ return 'dark'; } })());
 
-function toast(msg, kind, ms){
-  const el=$('#toast'); el.textContent=msg; el.className='toast show'+(kind?' '+kind:'');
-  if(ms){ clearTimeout(el._t); el._t=setTimeout(()=>{el.className='toast';}, ms); }
+function toast(msg, ms){
+  const el = $('#toast');
+  el.textContent = msg; el.className = 'toast show';
+  clearTimeout(el._t);
+  if(ms) el._t = setTimeout(()=>{ el.className = 'toast'; }, ms);
 }
-function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const num = n => n==null ? null : Math.round(n).toLocaleString('zh-CN');
+
 function fmtTime(iso){
-  if(!iso) return '—';
-  const d = new Date(iso);
-  const p = n => String(n).padStart(2,'0');
-  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  if(!iso) return '';
+  const d = new Date(iso), p = n => String(n).padStart(2,'0');
+  return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
-function dayLabel(iso){
-  const d = new Date(iso+'T00:00:00');
-  const w = ['日','一','二','三','四','五','六'];
-  return `${d.getMonth()+1}月${d.getDate()}日 周${w[d.getDay()]}`;
+function dateParts(iso){
+  const d = new Date(iso+'T00:00:00'), w = '日一二三四五六';
+  return { d: `${d.getMonth()+1}月${d.getDate()}日`, w: '周'+w[d.getDay()] };
 }
-function money(n){ return n==null ? '—' : '¥'+Math.round(n); }
+function dayFull(iso){
+  const p = dateParts(iso);
+  return p.d + ' ' + p.w;
+}
 
 function orderedTrips(d){
   const map = {};
@@ -240,214 +228,196 @@ function orderedTrips(d){
   return list;
 }
 
-/* 单日一行：左日期+平台价，右大号最低价（黄色） */
-function dayRow(day, data, dir, th){
-  const dd = data||{};
-  const best = (dd.best==null)?null:dd.best;
-  const pfs = dd.platforms||{};
+/* 单日一行 */
+function priceRow(day, data, dir, th){
+  const dd = data||{}, best = dd.best==null ? null : dd.best, pfs = dd.platforms||{};
   const goal = dir==='outbound' ? th.outbound : th.return;
-  const hit = (best!=null && goal!=null && best < goal);
-  let chips='';
+  const hit = best!=null && goal!=null && best < goal;
+  const parts = [];
   ['tongcheng','qunar'].forEach(pid=>{
     const pf = pfs[pid]||{};
     if(pf.direct_min!=null){
-      const low = (best!=null && pf.direct_min===best);
-      chips += `<span class="chip${low?' low':''}">${PLAT[pid]} ${Math.round(pf.direct_min)}</span>`;
-    } else if(pf.error){
-      chips += `<span class="chip off">${PLAT[pid]} 失败</span>`;
+      parts.push(`<span>${PLAT[pid]} ${num(pf.direct_min)}</span>`);
     } else {
-      chips += `<span class="chip off">${PLAT[pid]} 无直飞</span>`;
+      parts.push(`<span class="err">${PLAT[pid]} ${pf.error ? '失败' : '无直飞'}</span>`);
     }
   });
-  const priceHtml = best==null
-    ? '<div class="dprice na">—</div>'
-    : `<div class="dprice">${money(best)}${hit?'<span class="tag">达标</span>':''}</div>`;
-  return `<div class="drow">
-    <div><div class="dname">${dayLabel(day)}</div><div class="chips">${chips}</div></div>
-    ${priceHtml}
+  const p = dateParts(day);
+  return `<div class="row">
+    <div>
+      <div class="r-date">${p.d}<span>${p.w}</span></div>
+      <div class="r-src">${parts.join('')}</div>
+    </div>
+    ${best==null
+      ? '<div class="r-price na">—</div>'
+      : `<div class="r-price"><span class="cur">¥</span>${num(best)}${hit?'<span class="tag">达标</span>':''}</div>`}
   </div>`;
 }
 
-function comboRow(c, dirLabel, th){
-  const hit = (th.combo!=null && c.total < th.combo);
-  return `<div class="crow">
-    <div><div class="ct">${dirLabel}</div>
-      <div class="cb">去 ${money(c.outbound_price)} + 返 ${money(c.return_price)}</div></div>
-    <div class="dprice">${money(c.total)}${hit?'<span class="tag">达标</span>':''}</div>
+function comboRow(c, th){
+  const hit = th.combo!=null && c.total < th.combo;
+  return `<div class="row">
+    <div>
+      <div class="r-date">${dateParts(c.outbound).d} 去 · ${dateParts(c.return).d} 返</div>
+      <div class="r-src"><span>去 ${num(c.outbound_price)}</span><span>返 ${num(c.return_price)}</span></div>
+    </div>
+    <div class="r-price"><span class="cur">¥</span>${num(c.total)}${hit?'<span class="tag">达标</span>':''}</div>
   </div>`;
 }
 
-function detailsBlock(t){
-  let h = '<details class="det"><summary>展开直飞航班明细</summary>';
+function detailsHtml(t){
+  let h = '<details><summary>直飞航班明细</summary>';
   ['outbound','return'].forEach(dir=>{
-    const dn = dir==='outbound' ? '去程' : '返程';
-    const dates = ((t.routes||{})[dir]||{}).dates || [];
-    dates.forEach(day=>{
+    const name = dir==='outbound' ? '去程' : '返程';
+    (((t.routes||{})[dir]||{}).dates||[]).forEach(day=>{
       const dd = ((t.prices||{})[dir]||{})[day]||{};
-      const fs = [];
+      const seen = {}, list = [];
       ['tongcheng','qunar'].forEach(pid=>{
-        const pf = ((dd.platforms||{})[pid])||{};
-        (pf.direct_flights||[]).forEach(f=>{
-          const k = (f.flight_no||'')+'|'+(f.dep||'')+'|'+Math.round(f.price);
-          if(!fs.some(x=>x.k===k)) fs.push({k:k, f:f});
+        (((dd.platforms||{})[pid]||{}).direct_flights||[]).forEach(f=>{
+          const k = (f.flight_no||'') + (f.dep||'');
+          if(!seen[k]){ seen[k]=1; list.push(f); }
         });
       });
-      fs.sort((a,b)=>a.f.price-b.f.price);
-      const txt = fs.length
-        ? fs.slice(0,6).map(x=>`${x.f.flight_no||'?'} ${x.f.dep||''}-${x.f.arr||''} ${money(x.f.price)}`).join(' ｜ ')
-        : '无直飞数据';
-      h += `<div class="det-day"><b>${dn} ${dayLabel(day)}：</b>${txt}</div>`;
+      list.sort((a,b)=>a.price-b.price);
+      const txt = list.length
+        ? list.slice(0,8).map(f=>`${f.flight_no||'?'} ${f.dep||''}–${f.arr||''} <em>¥${num(f.price)}</em>`).join('　')
+        : '无数据';
+      h += `<div class="det-day"><b>${name} ${dateParts(day).d}</b>　${txt}</div>`;
     });
   });
   return h + '</details>';
 }
 
-/* 单个独立板块：一个城市一条完整线路 */
-function tripPanel(t){
-  const th = t.thresholds||{};
-  const r = t.routes||{};
+function panel(t, hits){
+  const th = t.thresholds||{}, r = t.routes||{};
   const o = r.outbound||{}, b = r.return||{};
-  const outPrices = (t.prices||{}).outbound||{};
-  const retPrices = (t.prices||{}).return||{};
-  const hits = (t.hits||[]).length;
+  const outP = (t.prices||{}).outbound||{}, retP = (t.prices||{}).return||{};
+  let outRows = '', retRows = '', cmbRows = '';
 
-  let outRows = '';
-  (o.dates||Object.keys(outPrices)).forEach(day=>{ outRows += dayRow(day, outPrices[day], 'outbound', th); });
-  let retRows = '';
-  (b.dates||Object.keys(retPrices)).forEach(day=>{ retRows += dayRow(day, retPrices[day], 'return', th); });
-  let comboRows = '';
-  (t.combos||[]).forEach(c=>{
-    comboRows += comboRow(c, `${dayLabel(c.outbound)} → ${dayLabel(c.return)}`, th);
-  });
-  if(!comboRows) comboRows = '<div class="det-day">暂无组合数据</div>';
+  (o.dates||Object.keys(outP)).forEach(d=>{ outRows += priceRow(d, outP[d], 'outbound', th); });
+  (b.dates||Object.keys(retP)).forEach(d=>{ retRows += priceRow(d, retP[d], 'return', th); });
+  (t.combos||[]).forEach(c=>{ cmbRows += comboRow(c, th); });
+  if(!cmbRows) cmbRows = '<div class="row"><div class="r-src">暂无组合数据</div></div>';
 
-  return `<section class="panel ${t.id||''}">
+  return `<section class="panel">
     <div class="phead">
-      <div class="city">
-        <span class="dot"></span>
-        <div>
-          <div class="name">${t.label||''}</div>
-          <div class="th">提醒：往返 &lt; ${th.combo} · 去程 &lt; ${th.outbound} · 返程 &lt; ${th.return}</div>
-        </div>
+      <div class="row1">
+        <div class="city">${t.label||''}</div>
+        <div class="code">${o.from||''} → ${o.to||''}</div>
       </div>
-      ${hits?'<div class="hits">✓ 命中 '+hits+'</div>':''}
+      <div class="goal">提醒条件　往返 &lt; <b>${num(th.combo)}</b>　去程 &lt; <b>${num(th.outbound)}</b>　返程 &lt; <b>${num(th.return)}</b>${hits.length?'　<span class="tag">命中 '+hits.length+'</span>':''}</div>
     </div>
     <div class="pbody">
-      <div class="sec out"><div class="sec-h">去程 · ${o.from_name||''} → ${o.to_name||''}</div>${outRows}</div>
-      <div class="sec ret"><div class="sec-h">返程 · ${b.from_name||''} → ${b.to_name||''}</div>${retRows}</div>
-      <div class="sec cmb"><div class="sec-h">往返组合（直飞最低相加）</div>${comboRows}</div>
-      ${detailsBlock(t)}
+      <div class="sec">
+        <div class="sec-label out">去程</div>
+        ${outRows}
+      </div>
+      <div class="sec">
+        <div class="sec-label ret">返程</div>
+        ${retRows}
+      </div>
+      <div class="sec">
+        <div class="sec-label cmb">往返组合</div>
+        ${cmbRows}
+      </div>
+      ${detailsHtml(t)}
     </div>
   </section>`;
 }
 
-let CURRENT_UPDATED = '';
+let CURRENT = '';
 async function load(){
-  $('#sections').innerHTML = '<div class="load"><span class="spinner"></span>加载中…</div>';
+  $('#panels').innerHTML = '<div class="load"><span class="dot"></span>加载中…</div>';
+  $('#details').innerHTML = '';
   try{
-    const r = await fetch('latest.json?t='+Date.now(), {cache:'no-store'});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    const d = await r.json();
-    CURRENT_UPDATED = d.updated_at || '';
-    $('#trip').textContent = d.trip || '机票监控';
-    const note = [d.note||'', '数据每30分钟自动更新 · 命中条件微信推送 · 点「⚡立即抓取」可马上重抓'].filter(Boolean).join(' ｜ ');
-    $('#note').innerHTML = note;
+    const res = await fetch('latest.json?t=' + Date.now(), {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    CURRENT = d.updated_at || '';
 
     const hits = d.hits || [];
-    $('#updated').textContent = '更新于 '+fmtTime(d.updated_at) + (hits.length ? ` · 命中 ${hits.length} 项` : ' · 暂无命中');
-
-    /* 把命中项挂到对应板块上 */
     const byTrip = {};
-    hits.forEach(h=>{ if(h.trip){ (byTrip[h.trip] = byTrip[h.trip]||[]).push(h); } });
+    hits.forEach(h=>{ if(h.trip){ (byTrip[h.trip] = byTrip[h.trip] || []).push(h); } });
+
+    $('#meta').textContent = '更新于 ' + (fmtTime(d.updated_at) || '—')
+      + ' · 每 30 分钟自动抓取 · 仅直飞'
+      + (hits.length ? ' · 命中 ' + hits.length + ' 项' : '');
 
     const trips = orderedTrips(d);
-    if(!trips.length){ $('#sections').innerHTML = '<div class="load">暂无数据</div>'; return; }
-    $('#sections').innerHTML = trips.map(t=>{
-      const tt = Object.assign({}, t);
-      tt.hits = byTrip[t.id] || [];
-      return tripPanel(tt);
-    }).join('');
+    if(!trips.length) throw new Error('无数据');
+    $('#panels').innerHTML = trips.map(t=>panel(t, byTrip[t.id] || [])).join('');
   }catch(e){
-    $('#sections').innerHTML = `<div class="panel" style="padding:16px;color:#ff5a5a">加载失败：${e.message}<br><span style="color:var(--muted);font-size:12px">请检查网络，或稍后点刷新</span></div>`;
+    $('#panels').innerHTML = `<div class="load">加载失败：${e.message}</div>`;
   }
 }
 
-async function waitForNewData(before){
-  toast('已触发，云端抓取中…约 5 分钟，完成后自动刷新');
+async function waitForUpdate(before){
+  toast('已触发抓取，约 4-5 分钟后自动刷新');
   const start = Date.now();
-  while(Date.now()-start < 10*60*1000){
+  while(Date.now() - start < 10*60*1000){
     await sleep(10000);
     try{
-      const r = await fetch('latest.json?t='+Date.now(), {cache:'no-store'});
-      if(r.ok){
-        const d = await r.json();
+      const res = await fetch('latest.json?t=' + Date.now(), {cache:'no-store'});
+      if(res.ok){
+        const d = await res.json();
         if(d.updated_at && d.updated_at !== before){
-          toast('数据已更新 ✓', 'ok', 3000);
-          load();
-          return;
+          toast('已更新'); load(); return;
         }
       }
     }catch(e){}
-    const sec = Math.round((Date.now()-start)/1000);
-    toast('抓取中…已等 '+sec+'s，完成后自动刷新');
+    toast('抓取中…已等 ' + Math.round((Date.now()-start)/1000) + ' 秒');
   }
-  toast('抓取超时，请稍后点「↻刷新」查看', 'bad', 4000);
+  toast('超时，请稍后手动刷新', 3000);
 }
 
 async function triggerGrab(){
   const token = getToken();
-  if(!token){ $('#tokenModal').hidden=false; return; }
-  const btn = $('#grab');
-  const old = btn.textContent;
+  if(!token){ $('#tokenModal').hidden = false; return; }
+  const btn = $('#grabBtn'), old = btn.textContent, before = CURRENT;
   btn.disabled = true; btn.textContent = '触发中…';
-  const before = CURRENT_UPDATED;
   try{
-    const r = await fetch(DISPATCH_API, {
+    const res = await fetch(DISPATCH_API, {
       method:'POST',
       headers:{
         'Accept':'application/vnd.github+json',
-        'Authorization':'Bearer '+token,
+        'Authorization':'Bearer ' + token,
         'X-GitHub-Api-Version':'2022-11-28',
         'Content-Type':'application/json'
       },
       body: JSON.stringify({ref:'main'})
     });
-    if(r.status === 204){
-      btn.textContent = '已触发 ✓';
-      waitForNewData(before);
-    } else if(r.status === 401 || r.status === 403){
-      toast('令牌无效或权限不足（需要 Actions 读写），请重新配置', 'bad', 4000);
-      $('#tokenModal').hidden=false;
+    if(res.status === 204){
+      btn.textContent = '已触发';
+      waitForUpdate(before);
+    } else if(res.status === 401 || res.status === 403){
+      toast('令牌无效或权限不足', 3000);
+      $('#tokenModal').hidden = false;
     } else {
-      let t=''; try{ t = await r.text(); }catch(e){}
-      toast('触发失败 '+r.status+(t?': '+t.slice(0,80):''), 'bad', 4000);
+      toast('触发失败 ' + res.status, 3000);
     }
   }catch(e){
-    toast('请求失败：'+e.message, 'bad', 4000);
+    toast('请求失败：' + e.message, 3000);
   }finally{
-    btn.disabled=false;
-    setTimeout(()=>{ btn.textContent = old; }, 1500);
+    btn.disabled = false;
+    setTimeout(()=>{ btn.textContent = old; }, 1600);
   }
 }
 
-initTheme();
-$('#theme').onclick = ()=>{
-  const cur = document.documentElement.getAttribute('data-theme');
-  applyTheme(cur==='light' ? 'dark' : 'light');
+$('#themeBtn').onclick = ()=>{
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
 };
-$('#refresh').onclick = load;
-$('#refresh2').onclick = load;
-$('#grab').onclick = triggerGrab;
+$('#refreshBtn').onclick = load;
+$('#grabBtn').onclick = triggerGrab;
 $('#saveToken').onclick = ()=>{
-  const t = ($('#tokenInput').value||'').trim();
-  if(!t){ toast('请先粘贴令牌', 'bad', 2000); return; }
-  setToken(t);
-  $('#tokenModal').hidden=true;
+  const v = ($('#tokenInput').value||'').trim();
+  if(!v){ toast('请先粘贴令牌', 2000); return; }
+  store(TOKEN_KEY, v);
+  $('#tokenModal').hidden = true;
   triggerGrab();
 };
-$('#cancelToken').onclick = ()=>{ $('#tokenModal').hidden=true; };
+$('#cancelToken').onclick = ()=>{ $('#tokenModal').hidden = true; };
 $('#clearToken').onclick = ()=>{
-  if(confirm('清除已保存的授权？下次抓取需重新粘贴令牌。')){ clearToken(); $('#tokenModal').hidden=true; toast('已清除授权', 'ok', 2000); }
+  if(confirm('清除已保存的授权？')){ drop(TOKEN_KEY); $('#tokenModal').hidden = true; toast('已清除', 2000); }
 };
 load();
 </script>
