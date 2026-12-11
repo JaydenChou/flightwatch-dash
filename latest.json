@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "updated_at": "2026-12-11T18:53:02.328105+08:00",
+=======
+  "updated_at": "2026-12-11T18:56:42.733568+08:00",
+>>>>>>> e348c62 (data: 2026-12-11T10:59Z)
   "trip": "2027春节 天津⇄海口",
   "currency": "CNY",
   "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记；携程耗时≤5h）。最终以支付页为准。",
@@ -144,7 +148,11 @@
             "all_count": 0,
             "direct_count": 0,
             "direct_flights": [],
+<<<<<<< HEAD
             "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 793079e2-5f58-40b4-8476-5f700b538000 "
+=======
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 0d969e54-416e-4231-acc4-0f8ed5008a14 "
+>>>>>>> e348c62 (data: 2026-12-11T10:59Z)
           }
         },
         "best": 2250.0,
@@ -262,7 +270,11 @@
             "all_count": 0,
             "direct_count": 0,
             "direct_flights": [],
+<<<<<<< HEAD
             "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: 365b53db-5151-4bed-8293-3e2223f5ca38 "
+=======
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: 46952712-2e08-4652-a139-f81319045081 "
+>>>>>>> e348c62 (data: 2026-12-11T10:59Z)
           }
         },
         "best": 2250.0,
@@ -382,7 +394,11 @@
             "all_count": 0,
             "direct_count": 0,
             "direct_flights": [],
+<<<<<<< HEAD
             "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: 3f8e602b-7f79-4ed0-881c-dea474e25c8d "
+=======
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: bad7fca2-32a6-4131-bd60-8d18f4a95466 "
+>>>>>>> e348c62 (data: 2026-12-11T10:59Z)
           }
         },
         "best": 2250.0,
@@ -500,7 +516,11 @@
             "all_count": 0,
             "direct_count": 0,
             "direct_flights": [],
+<<<<<<< HEAD
             "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: d1a7014e-46e2-4bac-b0ac-dfd8f57c3b09 "
+=======
+            "error": "携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: 4731ab48-add1-49a2-9a86-bffdba1f1fe1 "
+>>>>>>> e348c62 (data: 2026-12-11T10:59Z)
           }
         },
         "best": 2250.0,
@@ -553,9 +573,16 @@
   "triggered": false,
   "hits": [],
   "errors": [
+<<<<<<< HEAD
     "携程 2027-02-02: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 793079e2-5f58-40b4-8476-5f700b538000 ",
     "携程 2027-02-03: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: 365b53db-5151-4bed-8293-3e2223f5ca38 ",
     "携程 2027-02-14: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: 3f8e602b-7f79-4ed0-881c-dea474e25c8d ",
     "携程 2027-02-15: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: d1a7014e-46e2-4bac-b0ac-dfd8f57c3b09 "
+=======
+    "携程 2027-02-02: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-02 title='' body=whaleguard blockId: 0d969e54-416e-4231-acc4-0f8ed5008a14 ",
+    "携程 2027-02-03: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-tsn-hak?depdate=2027-02-03 title='' body=whaleguard blockId: 46952712-2e08-4652-a139-f81319045081 ",
+    "携程 2027-02-14: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-14 title='' body=whaleguard blockId: bad7fca2-32a6-4131-bd60-8d18f4a95466 ",
+    "携程 2027-02-15: 携程抓取失败: TimeoutError: Page.wait_for_selector: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\".flight-item\") to be visible\n; url=https://flights.ctrip.com/online/list/oneway-hak-tsn?depdate=2027-02-15 title='' body=whaleguard blockId: 4731ab48-add1-49a2-9a86-bffdba1f1fe1 "
+>>>>>>> e348c62 (data: 2026-12-11T10:59Z)
   ]
 }
