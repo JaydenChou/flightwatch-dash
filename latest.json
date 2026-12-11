@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T21:34:34.891315+08:00",
+  "updated_at": "2026-12-11T22:43:16.586579+08:00",
   "trip": "2027春节 天津/北京 ⇄ 海口",
   "currency": "CNY",
   "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记）。最终以支付页为准。",
@@ -306,7 +306,7 @@
               },
               "qunar": {
                 "direct_min": 2250.0,
-                "all_count": 38,
+                "all_count": 40,
                 "direct_count": 14,
                 "direct_flights": [
                   {
@@ -892,7 +892,7 @@
               },
               "qunar": {
                 "direct_min": 2600.0,
-                "all_count": 99,
+                "all_count": 98,
                 "direct_count": 48,
                 "direct_flights": [
                   {
@@ -915,6 +915,13 @@
                     "dep": "18:55",
                     "arr": "22:40",
                     "price": 3120.0
+                  },
+                  {
+                    "flight_no": "MU8172",
+                    "airline": "东航MU8172 波音737(中)",
+                    "dep": "18:55",
+                    "arr": "22:40",
+                    "price": 3130.0
                   },
                   {
                     "flight_no": "JD5852",
@@ -940,13 +947,6 @@
                   {
                     "flight_no": "G59210",
                     "airline": "华夏航G59210 737-800",
-                    "dep": "21:00",
-                    "arr": "00:35",
-                    "price": 3160.0
-                  },
-                  {
-                    "flight_no": "MU4637",
-                    "airline": "东航MU4637 737-800",
                     "dep": "21:00",
                     "arr": "00:35",
                     "price": 3160.0
