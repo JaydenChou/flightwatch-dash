@@ -167,22 +167,18 @@
 
 <div class="modal" id="tokenModal" hidden>
   <div class="sheet">
-    <h3>一键抓取 · 首次授权</h3>
-    <p>点「立即抓取」会让云端立刻重抓一次各平台票价，需要 GitHub 授权令牌。令牌只存在你这台手机的浏览器里，不会上传。</p>
-    <ol>
-      <li>打开 <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">GitHub 令牌页</a>，点 Generate new token</li>
-      <li>Repository access 选 Only select repositories → 勾选 <b>JaydenChou/flightwatch</b></li>
-      <li>Repository permissions → <b>Actions</b> 设为 Read and write</li>
-      <li>生成后复制 github_pat_ 开头的那串</li>
-      <li>粘贴到下面，保存</li>
-    </ol>
-    <input id="tokenInput" type="text" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+    <h3>首次授权（只需一次）</h3>
+    <p>抓价在云端跑，点按钮只是通知云端"现在去抓"。所以需要你的 GitHub 授权令牌。令牌只存在这台设备的浏览器里，不会上传，可随时撤销。</p>
+    <p><b>快捷方式（30 秒）</b>：<a href="https://github.com/settings/tokens/new?scopes=repo&description=FlightWatch" target="_blank" rel="noopener">点这里生成令牌</a> → 页面拉到底点 <b>Generate token</b> → 复制 <b>ghp_</b> 开头的字符串 → 粘贴到下面。</p>
+    <p><b>更安全的方式</b>：<a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">Fine-grained token</a> → 只选 <b>JaydenChou/flightwatch</b> → Actions 权限设为 Read and write。</p>
+    <input id="tokenInput" type="text" placeholder="ghp_ 或 github_pat_" autocomplete="off" spellcheck="false">
     <div class="acts">
       <button class="btn primary" id="saveToken">保存并抓取</button>
       <button class="btn" id="cancelToken">取消</button>
     </div>
     <p class="fine">
-      不想配置？<a href="https://github.com/JaydenChou/flightwatch/actions/workflows/monitor.yml" target="_blank" rel="noopener">去 GitHub 手动运行</a><br>
+      电脑和手机各授权一次即可（各自存在各自浏览器里）。<br>
+      也可以不用授权：<a href="https://github.com/JaydenChou/flightwatch/actions/workflows/monitor.yml" target="_blank" rel="noopener">去 GitHub 手动点 Run workflow</a><br>
       <button class="linkish" id="clearToken">清除已保存的授权</button>
     </p>
   </div>
@@ -374,7 +370,10 @@ async function load(){
 
     const stale = CURRENT_AGE != null && CURRENT_AGE >= 60;
     $('#stale').hidden = !stale;
-    if(stale) $('#staleMin').textContent = ageText(CURRENT_AGE);
+    if(stale){
+      $('#staleMin').textContent = ageText(CURRENT_AGE);
+      $('#staleBtn').textContent = getToken() ? '立即抓取' : '授权并抓取';
+    }
 
     const trips = orderedTrips(d);
     if(!trips.length) throw new Error('无数据');
@@ -450,9 +449,18 @@ async function triggerGrab(auto){
 $('#themeBtn').onclick = ()=>{
   applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
 };
-$('#refreshBtn').onclick = load;
+$('#refreshBtn').onclick = async ()=>{
+  await load();
+  if(!getToken() && CURRENT_AGE != null && CURRENT_AGE >= 60){
+    toast('数据未变新：需要先授权一次，才能让云端去抓', 3500);
+    $('#tokenModal').hidden = false;
+  }
+};
 $('#grabBtn').onclick = ()=>{ triggerGrab(false); };
-$('#staleBtn').onclick = ()=>{ triggerGrab(false); };
+$('#staleBtn').onclick = ()=>{
+  if(!getToken()){ $('#tokenModal').hidden = false; return; }
+  triggerGrab(false);
+};
 $('#saveToken').onclick = ()=>{
   const v = ($('#tokenInput').value||'').trim();
   if(!v){ toast('请先粘贴令牌', 2000); return; }
