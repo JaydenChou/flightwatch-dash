@@ -451,9 +451,13 @@ $('#themeBtn').onclick = ()=>{
 };
 $('#refreshBtn').onclick = async ()=>{
   await load();
-  if(!getToken() && CURRENT_AGE != null && CURRENT_AGE >= 45){
-    toast('数据未变新：需要先授权一次，才能让云端去抓', 3500);
-    $('#tokenModal').hidden = false;
+  if(CURRENT_AGE == null || CURRENT_AGE >= 15){
+    if(!getToken()){
+      toast('需要先授权一次，云端才能去抓新价', 3500);
+      $('#tokenModal').hidden = false;
+      return;
+    }
+    triggerGrab(true);
   }
 };
 $('#grabBtn').onclick = ()=>{ triggerGrab(false); };
