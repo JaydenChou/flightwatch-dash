@@ -168,10 +168,22 @@
 <div class="modal" id="tokenModal" hidden>
   <div class="sheet">
     <h3>首次授权（只需一次）</h3>
-    <p>抓价在云端跑，点按钮只是通知云端"现在去抓"。所以需要你的 GitHub 授权令牌。令牌只存在这台设备的浏览器里，不会上传，可随时撤销。</p>
-    <p><b>快捷方式（30 秒）</b>：<a href="https://github.com/settings/tokens/new?scopes=repo&description=FlightWatch" target="_blank" rel="noopener">点这里生成令牌</a> → 页面拉到底点 <b>Generate token</b> → 复制 <b>ghp_</b> 开头的字符串 → 粘贴到下面。</p>
-    <p><b>更安全的方式</b>：<a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">Fine-grained token</a> → 只选 <b>JaydenChou/flightwatch</b> → Actions 权限设为 Read and write。</p>
-    <input id="tokenInput" type="text" placeholder="ghp_ 或 github_pat_" autocomplete="off" spellcheck="false">
+    <p>抓价在云端跑，点按钮只是通知云端"现在去抓"。需要你的 GitHub 令牌，两种都行：</p>
+
+    <p><b>A. 经典令牌（令牌以 ghp_ 开头）</b><br>
+      打开 <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">github.com/settings/tokens/new</a><br>
+      如果跳到了 Fine-grained 页面：点页面上方的 <b>Tokens (classic)</b> → <b>Generate new token (classic)</b><br>
+      Note 填 <b>FlightWatch</b> → Expiration 选 <b>90 days</b> → 勾选第一个大项 <b>repo</b> → 拉到底 <b>Generate token</b><br>
+      绿框里的 <b>ghp_xxxxxxxx</b> 就是，只显示一次，立刻复制。</p>
+
+    <p><b>B. 细粒度令牌（令牌以 github_pat_ 开头）</b><br>
+      打开 <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">Fine-grained tokens</a> → <b>Generate new token</b><br>
+      Token name 随便填（FlightWatch）→ Repository access 选 <b>Only select repositories</b>，勾 <b>JaydenChou/flightwatch</b><br>
+      Permissions → Repository permissions → 找到 <b>Actions</b>，改成 <b>Read and write</b><br>
+      拉到底点 <b>Generate token</b>，复制 <b>github_pat_xxxxxxxx</b>。<br>
+      注意：Actions 没设成 Read and write 的话，底部的 Generate token 是灰的，点不动。</p>
+
+    <input id="tokenInput" type="text" placeholder="ghp_ 或 github_pat_ 开头，直接粘贴" autocomplete="off" spellcheck="false">
     <div class="acts">
       <button class="btn primary" id="saveToken">保存并抓取</button>
       <button class="btn" id="cancelToken">取消</button>
