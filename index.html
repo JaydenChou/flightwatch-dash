@@ -368,7 +368,7 @@ async function load(){
       + (CURRENT_AGE != null ? '（' + ageText(CURRENT_AGE) + '）' : '')
       + ' · 仅直飞' + (hits.length ? ' · 命中 ' + hits.length + ' 项' : '');
 
-    const stale = CURRENT_AGE != null && CURRENT_AGE >= 60;
+    const stale = CURRENT_AGE != null && CURRENT_AGE >= 45;
     $('#stale').hidden = !stale;
     if(stale){
       $('#staleMin').textContent = ageText(CURRENT_AGE);
@@ -451,7 +451,7 @@ $('#themeBtn').onclick = ()=>{
 };
 $('#refreshBtn').onclick = async ()=>{
   await load();
-  if(!getToken() && CURRENT_AGE != null && CURRENT_AGE >= 60){
+  if(!getToken() && CURRENT_AGE != null && CURRENT_AGE >= 45){
     toast('数据未变新：需要先授权一次，才能让云端去抓', 3500);
     $('#tokenModal').hidden = false;
   }
