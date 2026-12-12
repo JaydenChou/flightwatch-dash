@@ -464,6 +464,13 @@ $('#cancelToken').onclick = ()=>{ $('#tokenModal').hidden = true; };
 $('#clearToken').onclick = ()=>{
   if(confirm('清除已保存的授权？')){ drop(TOKEN_KEY); $('#tokenModal').hidden = true; toast('已清除', 2000); }
 };
+
+/* 页面保持打开时：每 10 分钟检查一次数据是否过期，过期就自动补抓；回到前台也立刻检查 */
+setInterval(()=>{ if(document.visibilityState === 'visible') load(); }, 10 * 60 * 1000);
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'visible') load();
+});
+
 load();
 </script>
 </body>
