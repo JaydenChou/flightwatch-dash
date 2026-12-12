@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:20:48.331560+08:00",
+  "updated_at": "2026-12-12T15:58:58.350356+08:00",
   "trip": "2027春节 天津/北京 ⇄ 海口",
   "currency": "CNY",
   "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记）。最终以支付页为准。",
@@ -306,7 +306,7 @@
               },
               "qunar": {
                 "direct_min": 2250.0,
-                "all_count": 41,
+                "all_count": 39,
                 "direct_count": 14,
                 "direct_flights": [
                   {
