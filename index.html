@@ -463,14 +463,7 @@ $('#themeBtn').onclick = ()=>{
 };
 $('#refreshBtn').onclick = async ()=>{
   await load();
-  if(CURRENT_AGE == null || CURRENT_AGE >= 15){
-    if(!getToken()){
-      toast('需要先授权一次，云端才能去抓新价', 3500);
-      $('#tokenModal').hidden = false;
-      return;
-    }
-    triggerGrab(true);
-  }
+  toast('已刷新 · 数据时间 ' + ($('#meta').textContent.split('（')[0].replace('更新于 ','')), 2500);
 };
 $('#grabBtn').onclick = ()=>{ triggerGrab(false); };
 $('#staleBtn').onclick = ()=>{
