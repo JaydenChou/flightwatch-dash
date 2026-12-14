@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T23:14:27.231007+08:00",
+  "updated_at": "2026-12-14T09:51:43.835775+08:00",
   "trip": "2027春节 天津/北京 ⇄ 海口",
   "currency": "CNY",
   "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记）。最终以支付页为准。",
@@ -193,7 +193,7 @@
               },
               "qunar": {
                 "direct_min": 2250.0,
-                "all_count": 42,
+                "all_count": 61,
                 "direct_count": 15,
                 "direct_flights": [
                   {
@@ -417,7 +417,7 @@
               },
               "qunar": {
                 "direct_min": 2250.0,
-                "all_count": 38,
+                "all_count": 39,
                 "direct_count": 14,
                 "direct_flights": [
                   {
@@ -564,7 +564,7 @@
               "tongcheng": {
                 "direct_min": 2260.0,
                 "all_count": 10,
-                "direct_count": 9,
+                "direct_count": 8,
                 "direct_flights": [
                   {
                     "flight_no": "KN5809",
@@ -613,22 +613,36 @@
                     "airline": "新海航｜海南航空",
                     "dep": "08:00",
                     "arr": "11:50",
-                    "price": 3240.0
+                    "price": 2990.0
                   },
                   {
                     "flight_no": "HU7482",
                     "airline": "新海航｜海南航空",
                     "dep": "10:00",
                     "arr": "13:55",
-                    "price": 3240.0
+                    "price": 2990.0
                   }
                 ]
               },
               "qunar": {
                 "direct_min": 2080.0,
-                "all_count": 103,
+                "all_count": 99,
                 "direct_count": 48,
                 "direct_flights": [
+                  {
+                    "flight_no": "KN5809",
+                    "airline": "中联航KN5809 波音737(中)",
+                    "dep": "07:45",
+                    "arr": "11:40",
+                    "price": 2080.0
+                  },
+                  {
+                    "flight_no": "MU8163",
+                    "airline": "东航MU8163 波音737(中)",
+                    "dep": "07:45",
+                    "arr": "11:40",
+                    "price": 2080.0
+                  },
                   {
                     "flight_no": "KN5811",
                     "airline": "中联航KN5811 波音737(中)",
@@ -642,20 +656,6 @@
                     "dep": "16:15",
                     "arr": "20:15",
                     "price": 2080.0
-                  },
-                  {
-                    "flight_no": "KN5809",
-                    "airline": "中联航KN5809 波音737(中)",
-                    "dep": "07:45",
-                    "arr": "11:40",
-                    "price": 2260.0
-                  },
-                  {
-                    "flight_no": "MU8163",
-                    "airline": "东航MU8163 波音737(中)",
-                    "dep": "07:45",
-                    "arr": "11:40",
-                    "price": 2260.0
                   },
                   {
                     "flight_no": "KN5819",
@@ -757,24 +757,10 @@
                 ]
               },
               "qunar": {
-                "direct_min": 2260.0,
-                "all_count": 95,
+                "direct_min": 2390.0,
+                "all_count": 97,
                 "direct_count": 48,
                 "direct_flights": [
-                  {
-                    "flight_no": "KN5811",
-                    "airline": "中联航KN5811 波音737(中)",
-                    "dep": "16:15",
-                    "arr": "20:15",
-                    "price": 2260.0
-                  },
-                  {
-                    "flight_no": "MU8273",
-                    "airline": "东航MU8273 波音737(中)",
-                    "dep": "16:15",
-                    "arr": "20:15",
-                    "price": 2260.0
-                  },
                   {
                     "flight_no": "MU6959",
                     "airline": "东航MU6959 空客320NEO(窄体)",
@@ -816,11 +802,25 @@
                     "dep": "13:55",
                     "arr": "17:50",
                     "price": 2430.0
+                  },
+                  {
+                    "flight_no": "MU8171",
+                    "airline": "东航MU8171 波音737(中)",
+                    "dep": "13:55",
+                    "arr": "17:50",
+                    "price": 2430.0
+                  },
+                  {
+                    "flight_no": "KN5811",
+                    "airline": "中联航KN5811 波音737(中)",
+                    "dep": "16:15",
+                    "arr": "20:15",
+                    "price": 2430.0
                   }
                 ]
               }
             },
-            "best": 2260.0,
+            "best": 2390.0,
             "best_platform": "qunar"
           }
         },
@@ -828,10 +828,17 @@
           "2027-02-14": {
             "platforms": {
               "tongcheng": {
-                "direct_min": 3470.0,
+                "direct_min": 3120.0,
                 "all_count": 10,
                 "direct_count": 10,
                 "direct_flights": [
+                  {
+                    "flight_no": "KN5810",
+                    "airline": "中国联合航空",
+                    "dep": "12:55",
+                    "arr": "16:40",
+                    "price": 3120.0
+                  },
                   {
                     "flight_no": "CZ3119",
                     "airline": "南方航空",
@@ -851,13 +858,6 @@
                     "airline": "南方航空",
                     "dep": "12:40",
                     "arr": "16:15",
-                    "price": 3470.0
-                  },
-                  {
-                    "flight_no": "KN5810",
-                    "airline": "中国联合航空",
-                    "dep": "12:55",
-                    "arr": "16:40",
                     "price": 3470.0
                   },
                   {
@@ -892,7 +892,7 @@
               },
               "qunar": {
                 "direct_min": 2600.0,
-                "all_count": 97,
+                "all_count": 96,
                 "direct_count": 48,
                 "direct_flights": [
                   {
@@ -907,7 +907,7 @@
                     "airline": "东航MU8274 波音737(中)",
                     "dep": "21:15",
                     "arr": "00:50",
-                    "price": 2600.0
+                    "price": 2780.0
                   },
                   {
                     "flight_no": "KN5810",
@@ -922,6 +922,13 @@
                     "dep": "18:55",
                     "arr": "22:40",
                     "price": 3120.0
+                  },
+                  {
+                    "flight_no": "MU8172",
+                    "airline": "东航MU8172 波音737(中)",
+                    "dep": "18:55",
+                    "arr": "22:40",
+                    "price": 3130.0
                   },
                   {
                     "flight_no": "JD5852",
@@ -940,13 +947,6 @@
                   {
                     "flight_no": "CZ4217",
                     "airline": "南航CZ4217 737-800",
-                    "dep": "21:00",
-                    "arr": "00:35",
-                    "price": 3160.0
-                  },
-                  {
-                    "flight_no": "G59210",
-                    "airline": "华夏航G59210 737-800",
                     "dep": "21:00",
                     "arr": "00:35",
                     "price": 3160.0
@@ -1024,7 +1024,7 @@
               },
               "qunar": {
                 "direct_min": 2430.0,
-                "all_count": 96,
+                "all_count": 95,
                 "direct_count": 48,
                 "direct_flights": [
                   {
@@ -1111,18 +1111,18 @@
         {
           "outbound": "2027-02-03",
           "return": "2027-02-15",
-          "outbound_price": 2260.0,
+          "outbound_price": 2390.0,
           "return_price": 2430.0,
-          "total": 4690.0,
-          "gap": 690
+          "total": 4820.0,
+          "gap": 820
         },
         {
           "outbound": "2027-02-03",
           "return": "2027-02-14",
-          "outbound_price": 2260.0,
+          "outbound_price": 2390.0,
           "return_price": 2600.0,
-          "total": 4860.0,
-          "gap": 860
+          "total": 4990.0,
+          "gap": 990
         }
       ],
       "best_combo": {
