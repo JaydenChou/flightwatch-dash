@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T18:54:49.657841+08:00",
+  "updated_at": "2026-12-25T01:42:13.898698+08:00",
   "trip": "2027春节 天津/北京 ⇄ 海口",
   "currency": "CNY",
   "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记）。最终以支付页为准。",
@@ -435,10 +435,17 @@
           "2027-02-03": {
             "platforms": {
               "tongcheng": {
-                "direct_min": 2520.0,
+                "direct_min": 2500.0,
                 "all_count": 10,
                 "direct_count": 8,
                 "direct_flights": [
+                  {
+                    "flight_no": "CZ6720",
+                    "airline": "南方航空",
+                    "dep": "07:50",
+                    "arr": "11:40",
+                    "price": 2500.0
+                  },
                   {
                     "flight_no": "HU7382",
                     "airline": "新海航｜海南航空",
@@ -482,13 +489,6 @@
                     "price": 2970.0
                   },
                   {
-                    "flight_no": "CZ6720",
-                    "airline": "南方航空",
-                    "dep": "07:50",
-                    "arr": "11:40",
-                    "price": 3470.0
-                  },
-                  {
                     "flight_no": "CA1949",
                     "airline": "中国国际航空",
                     "dep": "09:00",
@@ -505,7 +505,7 @@
                 "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
               }
             },
-            "best": 2520.0,
+            "best": 2500.0,
             "best_platform": "tongcheng"
           }
         },
@@ -684,18 +684,18 @@
         {
           "outbound": "2027-02-03",
           "return": "2027-02-15",
-          "outbound_price": 2520.0,
+          "outbound_price": 2500.0,
           "return_price": 3150.0,
-          "total": 5670.0,
-          "gap": 1670
+          "total": 5650.0,
+          "gap": 1650
         },
         {
           "outbound": "2027-02-03",
           "return": "2027-02-14",
-          "outbound_price": 2520.0,
+          "outbound_price": 2500.0,
           "return_price": 3160.0,
-          "total": 5680.0,
-          "gap": 1680
+          "total": 5660.0,
+          "gap": 1660
         }
       ],
       "best_combo": {
