@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:46:02.936073+08:00",
+  "updated_at": "2026-12-25T18:20:45.246442+08:00",
   "trip": "2027春节 天津/北京 ⇄ 海口",
   "currency": "CNY",
   "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记）。最终以支付页为准。",
@@ -39,7 +39,7 @@
           "2027-02-02": {
             "platforms": {
               "tongcheng": {
-                "direct_min": 2220.0,
+                "direct_min": 1990.0,
                 "all_count": 7,
                 "direct_count": 6,
                 "direct_flights": [
@@ -48,7 +48,7 @@
                     "airline": "新海航｜海南航空",
                     "dep": "21:05",
                     "arr": "00:50",
-                    "price": 2220.0
+                    "price": 1990.0
                   },
                   {
                     "flight_no": "MF8859",
@@ -92,10 +92,10 @@
                 "all_count": 0,
                 "direct_count": 0,
                 "direct_flights": [],
-                "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
+                "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
               }
             },
-            "best": 2220.0,
+            "best": 1990.0,
             "best_platform": "tongcheng"
           },
           "2027-02-03": {
@@ -273,7 +273,7 @@
                 "all_count": 0,
                 "direct_count": 0,
                 "direct_flights": [],
-                "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
+                "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
               }
             },
             "best": 2250.0,
@@ -285,18 +285,18 @@
         {
           "outbound": "2027-02-02",
           "return": "2027-02-14",
-          "outbound_price": 2220.0,
+          "outbound_price": 1990.0,
           "return_price": 2250.0,
-          "total": 4470.0,
-          "gap": 770
+          "total": 4240.0,
+          "gap": 540
         },
         {
           "outbound": "2027-02-02",
           "return": "2027-02-15",
-          "outbound_price": 2220.0,
+          "outbound_price": 1990.0,
           "return_price": 2250.0,
-          "total": 4470.0,
-          "gap": 770
+          "total": 4240.0,
+          "gap": 540
         },
         {
           "outbound": "2027-02-03",
@@ -318,10 +318,10 @@
       "best_combo": {
         "outbound": "2027-02-02",
         "return": "2027-02-14",
-        "outbound_price": 2220.0,
+        "outbound_price": 1990.0,
         "return_price": 2250.0,
-        "total": 4470.0,
-        "gap": 770
+        "total": 4240.0,
+        "gap": 540
       }
     },
     {
@@ -359,23 +359,23 @@
           "2027-02-02": {
             "platforms": {
               "tongcheng": {
-                "direct_min": 2430.0,
+                "direct_min": 2160.0,
                 "all_count": 10,
                 "direct_count": 8,
                 "direct_flights": [
+                  {
+                    "flight_no": "CZ6720",
+                    "airline": "南方航空",
+                    "dep": "07:50",
+                    "arr": "11:40",
+                    "price": 2160.0
+                  },
                   {
                     "flight_no": "KN5809",
                     "airline": "中国联合航空",
                     "dep": "08:00",
                     "arr": "11:55",
                     "price": 2430.0
-                  },
-                  {
-                    "flight_no": "CZ6720",
-                    "airline": "南方航空",
-                    "dep": "07:50",
-                    "arr": "11:40",
-                    "price": 2500.0
                   },
                   {
                     "flight_no": "HU7382",
@@ -429,7 +429,7 @@
                 "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
               }
             },
-            "best": 2430.0,
+            "best": 2160.0,
             "best_platform": "tongcheng"
           },
           "2027-02-03": {
@@ -502,7 +502,7 @@
                 "all_count": 0,
                 "direct_count": 0,
                 "direct_flights": [],
-                "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
+                "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
               }
             },
             "best": 2500.0,
@@ -546,10 +546,24 @@
                     "price": 3470.0
                   },
                   {
+                    "flight_no": "CA1920",
+                    "airline": "中国国际航空",
+                    "dep": "09:05",
+                    "arr": "12:55",
+                    "price": 3470.0
+                  },
+                  {
                     "flight_no": "CZ6365",
                     "airline": "南方航空",
                     "dep": "09:55",
                     "arr": "14:00",
+                    "price": 3470.0
+                  },
+                  {
+                    "flight_no": "CA1362",
+                    "airline": "中国国际航空",
+                    "dep": "11:35",
+                    "arr": "15:25",
                     "price": 3470.0
                   },
                   {
@@ -558,20 +572,6 @@
                     "dep": "12:40",
                     "arr": "16:15",
                     "price": 3470.0
-                  },
-                  {
-                    "flight_no": "KN5810",
-                    "airline": "中国联合航空",
-                    "dep": "12:55",
-                    "arr": "16:40",
-                    "price": 3470.0
-                  },
-                  {
-                    "flight_no": "CA1920",
-                    "airline": "中国国际航空",
-                    "dep": "09:05",
-                    "arr": "12:55",
-                    "price": 4190.0
                   }
                 ]
               },
@@ -622,10 +622,24 @@
                     "price": 3470.0
                   },
                   {
+                    "flight_no": "CA1920",
+                    "airline": "中国国际航空",
+                    "dep": "09:05",
+                    "arr": "12:55",
+                    "price": 3470.0
+                  },
+                  {
                     "flight_no": "CZ6365",
                     "airline": "南方航空",
                     "dep": "09:55",
                     "arr": "14:00",
+                    "price": 3470.0
+                  },
+                  {
+                    "flight_no": "CA1362",
+                    "airline": "中国国际航空",
+                    "dep": "11:35",
+                    "arr": "15:25",
                     "price": 3470.0
                   },
                   {
@@ -634,89 +648,19 @@
                     "dep": "12:40",
                     "arr": "16:15",
                     "price": 3470.0
-                  },
-                  {
-                    "flight_no": "KN5810",
-                    "airline": "中国联合航空",
-                    "dep": "12:55",
-                    "arr": "16:40",
-                    "price": 3470.0
-                  },
-                  {
-                    "flight_no": "CA1920",
-                    "airline": "中国国际航空",
-                    "dep": "09:05",
-                    "arr": "12:55",
-                    "price": 4190.0
                   }
                 ]
               },
               "qunar": {
-                "direct_min": 2780.0,
-                "all_count": 98,
-                "direct_count": 50,
-                "direct_flights": [
-                  {
-                    "flight_no": "KN5824",
-                    "airline": "中联航KN5824 波音737(中)",
-                    "dep": "19:40",
-                    "arr": "23:10",
-                    "price": 2780.0
-                  },
-                  {
-                    "flight_no": "KN5812",
-                    "airline": "中联航KN5812 波音737(中)",
-                    "dep": "21:15",
-                    "arr": "00:50",
-                    "price": 2780.0
-                  },
-                  {
-                    "flight_no": "MU8274",
-                    "airline": "东航MU8274 波音737(中)",
-                    "dep": "21:15",
-                    "arr": "00:50",
-                    "price": 2780.0
-                  },
-                  {
-                    "flight_no": "KN5820",
-                    "airline": "中联航KN5820 波音737(中)",
-                    "dep": "18:55",
-                    "arr": "22:40",
-                    "price": 3120.0
-                  },
-                  {
-                    "flight_no": "HU7181",
-                    "airline": "新海航｜海南航空HU7181 空客330(大)",
-                    "dep": "08:00",
-                    "arr": "11:45",
-                    "price": 3150.0
-                  },
-                  {
-                    "flight_no": "HU7781",
-                    "airline": "新海航｜海南航空HU7781 空客320NEO(窄体)",
-                    "dep": "20:00",
-                    "arr": "23:45",
-                    "price": 3150.0
-                  },
-                  {
-                    "flight_no": "JD5990",
-                    "airline": "新海航｜首都航空JD5990 空客320(中)",
-                    "dep": "09:15",
-                    "arr": "12:45",
-                    "price": 3160.0
-                  },
-                  {
-                    "flight_no": "JD5852",
-                    "airline": "新海航｜首都航空JD5852 空客320(中)",
-                    "dep": "13:35",
-                    "arr": "18:20",
-                    "price": 3160.0
-                  }
-                ]
+                "direct_min": null,
+                "all_count": 0,
+                "direct_count": 0,
+                "direct_flights": [],
+                "error": "去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
               }
             },
-            "best": 2780.0,
-            "best_platform": "qunar"
+            "best": 3150.0,
+            "best_platform": "tongcheng"
           }
         }
       },
@@ -724,26 +668,26 @@
         {
           "outbound": "2027-02-02",
           "return": "2027-02-15",
-          "outbound_price": 2430.0,
-          "return_price": 2780.0,
-          "total": 5210.0,
-          "gap": 1210
+          "outbound_price": 2160.0,
+          "return_price": 3150.0,
+          "total": 5310.0,
+          "gap": 1310
+        },
+        {
+          "outbound": "2027-02-02",
+          "return": "2027-02-14",
+          "outbound_price": 2160.0,
+          "return_price": 3160.0,
+          "total": 5320.0,
+          "gap": 1320
         },
         {
           "outbound": "2027-02-03",
           "return": "2027-02-15",
           "outbound_price": 2500.0,
-          "return_price": 2780.0,
-          "total": 5280.0,
-          "gap": 1280
-        },
-        {
-          "outbound": "2027-02-02",
-          "return": "2027-02-14",
-          "outbound_price": 2430.0,
-          "return_price": 3160.0,
-          "total": 5590.0,
-          "gap": 1590
+          "return_price": 3150.0,
+          "total": 5650.0,
+          "gap": 1650
         },
         {
           "outbound": "2027-02-03",
@@ -757,22 +701,23 @@
       "best_combo": {
         "outbound": "2027-02-02",
         "return": "2027-02-15",
-        "outbound_price": 2430.0,
-        "return_price": 2780.0,
-        "total": 5210.0,
-        "gap": 1210
+        "outbound_price": 2160.0,
+        "return_price": 3150.0,
+        "total": 5310.0,
+        "gap": 1310
       }
     }
   ],
   "triggered": false,
   "hits": [],
   "errors": [
-    "天津 去哪儿 2027-02-02: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
+    "天津 去哪儿 2027-02-02: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
     "天津 去哪儿 2027-02-03: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
     "天津 去哪儿 2027-02-14: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
-    "天津 去哪儿 2027-02-15: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%25A4%25A9%25E6%25B4%25A5%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
+    "天津 去哪儿 2027-02-15: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
     "北京 去哪儿 2027-02-02: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
-    "北京 去哪儿 2027-02-03: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E5%258C%2597%25E4%25BA%25AC%26arrCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
-    "北京 去哪儿 2027-02-14: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%258C%2597%25E4%25BA%25AC%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%258C%2597%25E4%25BA%25AC%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
+    "北京 去哪儿 2027-02-03: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
+    "北京 去哪儿 2027-02-14: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n    - waiting for \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%258C%2597%25E4%25BA%25AC%26goDate%3…\" navigation to finish...\n    - navigated to \"https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage%2Fflightlist%3FdepCity%3D%25E6%25B5%25B7%25E5%258F%25A3%26arrCity%3D%25E5%258C%2597%25E4%25BA%25AC%26goDate%3…\"\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》",
+    "北京 去哪儿 2027-02-15: 去哪儿抓取失败: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".list-row.item\") to be visible\n; url=https://user.qunar.com/mobile/login.jsp?ret=https%3A%2F%2Fm.flight.qunar.com%2Fncs%2Fpage% title='' body=登录/注册 新用户验证成功即自动注册 获取验证码 已阅读并同意 《用户服务协议》、 《隐私政策》"
   ]
 }
