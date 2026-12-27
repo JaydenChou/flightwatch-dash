@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T00:57:15.182455+08:00",
+  "updated_at": "2026-12-28T05:26:47.207967+08:00",
   "trip": "2027春节 天津/北京 ⇄ 海口",
   "currency": "CNY",
   "note": "仅统计直飞（同程stopNum=0；去哪儿无经停/中转标记）。最终以支付页为准。",
@@ -166,14 +166,14 @@
             "platforms": {
               "tongcheng": {
                 "direct_min": 2250.0,
-                "all_count": 6,
-                "direct_count": 5,
+                "all_count": 7,
+                "direct_count": 6,
                 "direct_flights": [
                   {
-                    "flight_no": "CA2884",
-                    "airline": "中国国际航空",
-                    "dep": "16:55",
-                    "arr": "20:40",
+                    "flight_no": "MF8860",
+                    "airline": "厦门航空",
+                    "dep": "14:00",
+                    "arr": "17:40",
                     "price": 2250.0
                   },
                   {
@@ -203,6 +203,13 @@
                     "dep": "14:15",
                     "arr": "17:50",
                     "price": 2470.0
+                  },
+                  {
+                    "flight_no": "CA2884",
+                    "airline": "中国国际航空",
+                    "dep": "16:55",
+                    "arr": "20:40",
+                    "price": 5180.0
                   }
                 ]
               },
